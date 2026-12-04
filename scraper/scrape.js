@@ -30,8 +30,8 @@ const HIDDEN_FILE = path.join(ROOT, 'data', 'hidden.json');
 const REPORT_FILE = path.join(ROOT, 'data', 'last-run.json');
 const SITE_FILE = path.join(ROOT, 'docs', 'editions.json');
 
-// Listing/category pages, not individual cans.
-const isListingPage = (slug) => /-energy-drinks$/.test(slug || '');
+// Listing pages and per-can ingredient pages, not cans.
+const isListingPage = (slug) => /-energy-drinks$|-ingredients(-list)?$|nutrition/.test(slug || '');
 
 // "Red Bull Amber Edition | Strawberry-Apricot | Energy Drink" -> "Red Bull Amber Edition – Strawberry-Apricot"
 function cleanName(raw) {
@@ -233,6 +233,7 @@ async function sendAdminSummary(report, prev) {
   if (report.problems.length) lines.push('⚠️ Site problems (kept yesterday\'s data):', ...report.problems.map((p) => `• ${p}`));
   const nf = fresh('flavor_not_stated'); if (nf.length) lines.push('', '🔤 Flavor needs a name:', ...nf.slice(0, 10).map((x) => `• ${x}`));
   const ni = fresh('no_image'); if (ni.length) lines.push('', '🖼 No image found:', ...ni.slice(0, 10).map((x) => `• ${x}`));
+  const up = fresh('possible_upcoming'); if (up.length) lines.push('', '👀 Pages with no name yet (possible upcoming cans):', ...up.map((x) => `• ${x}`));
   if (report.gaps.new_flavors.length) lines.push('', '🆕 New flavors on the site:', ...report.gaps.new_flavors.map((x) => `• ${x}`));
   if (!lines.length) return;
   while (lines[0] === '') lines.shift();
@@ -286,7 +287,7 @@ async function sendAdminSummary(report, prev) {
       continue;
     }
 
-    let fetched = 0; const errors = [];
+    let fetched = 0, viaBrowser = 0; const errors = [];
     for (const [url, lastmod] of products) {
       const prev = db[url];
       const needs = !prev || !prev.name
@@ -302,21 +303,22 @@ async function sendAdminSummary(report, prev) {
             description: info.description || e.description,
             checked: today,
           });
-          fetched++;
+          fetched++; if (info.via === 'browser') viaBrowser++;
         } catch (err) { errors.push(`${e.slug}: ${err.message.split('\n')[0]}`); if (!prev) continue; }
         await sleep(DELAY_MS);
       }
       Object.assign(e, { lastmod: lastmod || e.lastmod || '', last_seen: today, listed: true, country: c.country });
-      if (!prev) {
-        if (isBaseline || newCountry) e.baseline = true;
+      // A page counts as new the first day it has a name (Red Bull sometimes publishes empty pages ahead of a launch).
+      if (e.name && !(prev && prev.name)) {
+        if (isBaseline || newCountry || (prev && prev.baseline)) e.baseline = true;
         else if (!hidden.has(url)) newItems.push(e);
-      }
+      } else if (!e.name && !prev && (isBaseline || newCountry)) e.baseline = true;
       db[url] = e;
     }
     // Cans missing from today's sitemap: gone only after the grace period.
     for (const e of mine) if (!products.has(e.url)) e.listed = daysAgo(e.last_seen) <= GRACE_DAYS;
     fetchedTotal += fetched;
-    report.locales[c.locale] = { country: c.country, products: products.size, opened: fetched, errors: errors.slice(0, 5) };
+    report.locales[c.locale] = { country: c.country, products: products.size, opened: fetched, via_browser: viaBrowser, errors: errors.slice(0, 5) };
     console.log(`✓ ${c.locale} (${c.country}): ${products.size} cans, opened ${fetched}${errors.length ? `, ${errors.length} errors` : ''}`);
   }
   if (browser) await browser.close();
@@ -330,8 +332,9 @@ async function sendAdminSummary(report, prev) {
   }
 
   // Gaps worth a human look.
-  const all = Object.values(db).filter((e) => !hidden.has(e.url));
+  const all = Object.values(db).filter((e) => !hidden.has(e.url) && e.name);
   report.gaps = {
+    possible_upcoming: Object.values(db).filter((e) => !e.name && e.listed).map((e) => `${e.country}: ${e.url}`),
     flavor_not_stated: all.filter((e) => /not stated/.test(e.flavor)).map((e) => `${e.country}: ${e.name}`),
     no_image: all.filter((e) => e.listed && !e.image).map((e) => `${e.country}: ${e.name}`),
     new_flavors: [...new Set(all.map((e) => e.flavor))].filter((f) => flavorsBefore.size && !flavorsBefore.has(f)),
