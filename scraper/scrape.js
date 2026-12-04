@@ -42,6 +42,35 @@ function cleanName(raw) {
 const englishFromSlug = (slug) => String(slug || '').replace(/^red-bull-?/, '').split('-').filter(Boolean)
   .map((w) => w[0].toUpperCase() + w.slice(1)).join(' ') || 'Original';
 
+// Choose the image that actually shows this edition. Red Bull's share image
+// (og:image) is often one generic picture, so match on the file name instead:
+// "red-bull-peach-edition" -> look for "peach-edition" in the image URL.
+const isSugarfree = (s) => /(^|[_\/-])sf[-_]|sugarfree|sugar-free|zero/i.test(s);
+function pickImage(slug, ogImage, candidates) {
+  // Flavor words from the slug: "red-bull-sea-blue-edition" -> ["sea", "blue"].
+  const wantSf = isSugarfree(slug);
+  let words = String(slug || '').replace(/^red-bull-?/, '').split('-')
+    .filter((w) => w && !['edition', 'sugarfree', 'the'].includes(w));
+  if (!words.length) words = wantSf ? ['sugarfree'] : ['energy', 'drink'];
+  const needed = Math.ceil(words.length / 2);
+  let best = null, bestScore = 0;
+  for (const raw of new Set([ogImage, ...candidates].filter(Boolean))) {
+    const url = raw.replace(/%2F/gi, '/').replace(/%3A/gi, ':');
+    const file = decodeURIComponent(url.split('/').pop() || '').toLowerCase();
+    const hits = words.filter((w) => file.includes(w.toLowerCase())).length;
+    if (hits < needed) continue;                                 // must name this edition
+    let score = 10 + hits * 5;
+    if (isSugarfree(file) !== wantSf) score -= 12;               // regular vs sugarfree can
+    if (/closed_front|_250ml_/.test(file)) score += 3;           // a clean can shot
+    if (/\/m\/|c_scale/.test(raw)) score += 1;                  // already resized
+    if (score > bestScore) { best = raw; bestScore = score; }
+  }
+  if (!best) return '';
+  // Direct Storyblok files can be huge: ask their image service for a 400px-tall version.
+  if (/^https:\/\/a\.storyblok\.com\/.*\.(png|jpe?g|webp)$/i.test(best)) best += '/m/0x400';
+  return best;
+}
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const today = new Date().toISOString().slice(0, 10);
 const readJson = (f, fallback) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : fallback);
@@ -87,7 +116,10 @@ async function scrapePage(page, url) {
         alt: img ? (img.alt || '') : '',
       };
     });
-    return { title: meta('og:title') || document.title, h1, image: meta('og:image'), description: meta('og:description'), links };
+    // Every image URL anywhere in the page (img tags, srcsets, embedded JSON).
+    const html = document.documentElement.outerHTML;
+    const images = [...new Set(html.match(/https?:(?:\/\/|%2F%2F)[^"'\s)\\<>]+?\.(?:png|jpe?g|webp)/gi) || [])];
+    return { title: meta('og:title') || document.title, h1, image: meta('og:image'), description: meta('og:description'), links, images };
   });
   return { status, finalUrl: page.url(), ...info };
 }
@@ -132,7 +164,7 @@ async function crawlLocale(browser, { locale, country }, disallows) {
           slug,
           name: cleanName(info.h1 || info.title),
           name_en: englishFromSlug(slug),
-          image: info.image,
+          image: pickImage(slug, info.image, [...info.images, cardHints.get(cleanUrl(info.finalUrl))?.image || '']),
           description: info.description,
         });
       }
@@ -144,7 +176,7 @@ async function crawlLocale(browser, { locale, country }, disallows) {
   // Prefer the image/name shown on listing cards when the page itself lacks them.
   for (const [u, e] of found) {
     const h = cardHints.get(u);
-    if (h) { if (!e.image && h.image) e.image = h.image; if (!e.name && h.name) e.name = h.name; }
+    if (h && !e.name && h.name) e.name = h.name;
   }
   await context.close();
   return { entries: [...found.values()], visited, errors };
