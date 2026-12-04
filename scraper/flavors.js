@@ -58,7 +58,7 @@ const SLUG_FALLBACK = [
   [/^(sea-blue)-edition/, 'Juneberry'],
   [/^(iced|ice)-edition/, 'Iced Vanilla Berry'],
   [/^coconut-edition/, 'Coconut & Berry'],
-  [/^pink-edition/, 'Wild Berries'],
+  [/^pink-edition/, 'Forest Berries'],
   [/^tropical-edition/, 'Tropical'],
   [/^sudachi-edition/, 'Sudachi Lime'],
   [/^muscat-edition/, 'Muscat'],
