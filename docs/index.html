@@ -42,6 +42,7 @@
   .row { display:flex; gap:10px; align-items:center; padding:10px 16px; border-bottom:1px solid #232b40; text-decoration:none; color:inherit; }
   .row img, .row .mini { width:52px; height:52px; object-fit:contain; background:#fff; border-radius:8px; flex:none; }
   .row .mini { background:#232b40; display:grid; place-items:center; }
+  .dlg-sub { padding:14px 16px 6px; font-weight:600; color:var(--muted); font-size:14px; }
   .row .t { font-size:.9rem; } .row .m { color:var(--muted); font-size:.8rem; }
   footer { color:var(--muted); font-size:.8rem; text-align:center; padding:20px; }
   .empty { grid-column:1/-1; color:var(--muted); text-align:center; padding:40px; }
@@ -148,6 +149,20 @@
         </div></a>`;
     }).join('') : '<div class="empty">No flavors match.</div>';
   }
+  // Dates from Red Bull's own launch articles, newest first.
+  let launches = [];
+  const fmtDay = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  function launchDates(flavor) {
+    const base = flavor.replace(/ Sugarfree$/, '');
+    const list = launches.filter((a) => a.flavor === base && (a.available_from || a.published))
+      .sort((a, b) => (b.available_from || b.published).localeCompare(a.available_from || a.published)).slice(0, 25);
+    if (!list.length) return '';
+    return `<div class="dlg-sub">📅 Launch dates from Red Bull's announcements</div>` + list.map((a) => `
+      <a class="row" href="${esc(a.url)}" target="_blank" rel="noopener">
+        <div class="mini">${a.locale.length === 5 && !/^(int|mea|car)/.test(a.locale) ? flag(a.locale) : '🌍'}</div>
+        <div><div class="t">${esc(a.country)} · ${a.available_from ? 'on sale ' + fmtDay(a.available_from) : 'announced ' + fmtDay(a.published)}</div>
+        <div class="m">${esc(a.headline)}</div></div></a>`).join('');
+  }
   function openFlavor(name) {
     const g = groups.find((x) => x.flavor === name); if (!g) return;
     const d = document.getElementById('dlg');
@@ -156,7 +171,7 @@
       <a class="row" href="${esc(e.url)}" target="_blank" rel="noopener">
         ${e.image ? `<img loading="lazy" src="${esc(e.image)}" alt="">` : '<div class="mini">🥫</div>'}
         <div><div class="t">${flag(e.locale)} ${esc(e.country)}${e.edition ? ' · ' + esc(e.edition) : ''}</div>
-        <div class="m">${esc(e.name)}</div></div></a>`).join('');
+        <div class="m">${esc(e.name)}</div></div></a>`).join('') + launchDates(g.flavor);
     d.showModal();
   }
 
@@ -184,7 +199,8 @@
   }
 
   const get = (f) => fetch(f, { cache: 'no-store' }).then((r) => r.ok ? r.json() : []).catch(() => []);
-  Promise.all([get('editions.json'), get('archive.json')]).then(([scraped, archive]) => {
+  Promise.all([get('editions.json'), get('archive.json'), get('launches.json')]).then(([scraped, archive, launchList]) => {
+    launches = launchList;
     firstDay = scraped.reduce((m, e) => (!m || e.first_seen < m ? e.first_seen : m), '');
     const latest = scraped.reduce((m, e) => (e.last_seen > m ? e.last_seen : m), '');
     items = [...scraped.map((e) => fromScraped(e, latest)), ...archive.map(fromArchive)];

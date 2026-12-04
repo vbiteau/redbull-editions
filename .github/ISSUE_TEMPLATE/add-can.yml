@@ -1,0 +1,55 @@
+name: Add a can
+description: A Red Bull edition that's missing or wrong on the site (past, promotional or new).
+title: "Add can: "
+labels: ["add-can"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks! Fill in what you know; only the name is required. A photo of the can helps most.
+  - type: input
+    id: name
+    attributes:
+      label: Can name
+      description: As printed on the can, e.g. "Red Bull Winter Edition"
+    validations:
+      required: true
+  - type: input
+    id: flavor
+    attributes:
+      label: Flavor
+      placeholder: e.g. Pistachio & Berries
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of can is it?
+      options:
+        - New edition on sale now
+        - Seasonal / limited edition
+        - Discontinued flavor
+        - Promotional / special design can
+        - Correction to an existing can
+  - type: input
+    id: sugarfree
+    attributes:
+      label: Sugarfree version?
+      placeholder: yes / no / both
+  - type: input
+    id: countries
+    attributes:
+      label: Countries
+      placeholder: e.g. Germany, Austria
+  - type: input
+    id: when
+    attributes:
+      label: When was it sold?
+      placeholder: e.g. Winter 2024, or 2019–2021
+  - type: textarea
+    id: photo
+    attributes:
+      label: Photo
+      description: Drag or paste a photo of the can here (on a phone, tap here and attach).
+  - type: textarea
+    id: source
+    attributes:
+      label: Source or notes
+      description: A link (shop, news article, Red Bull page) or where you found it.

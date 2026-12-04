@@ -1,0 +1,48 @@
+name: Weekly launch dates
+
+on:
+  schedule:
+    - cron: '41 9 * * 1'   # Mondays at 09:41 UTC
+  workflow_dispatch:
+    inputs:
+      max_articles:
+        description: 'How many new articles to read this run'
+        required: false
+        default: '300'
+
+permissions:
+  contents: write
+
+# Same queue as the daily scrape, so the two never push at the same time.
+concurrency:
+  group: scrape
+  cancel-in-progress: false
+
+jobs:
+  launches:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package.json') }}
+      - run: npx playwright install --with-deps chromium
+      - name: Read new launch articles
+        env:
+          MAX_ARTICLES: ${{ github.event.inputs.max_articles || '300' }}
+          NODE_OPTIONS: --dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=2000
+        run: node scraper/launches.js
+      - name: Commit results
+        run: |
+          git config user.name "editions-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/launches.json docs/launches.json
+          git diff --cached --quiet || git commit -m "Update launch dates $(date -u +%F)"
+          git pull --rebase
+          git push

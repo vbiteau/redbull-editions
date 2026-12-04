@@ -10,13 +10,15 @@ const FLAVORS = [
   ['Cherry & Vanilla', /cereja & baunilha/i],
   ['Cherry & Forest Fruits', /cherry and forest|cereja & frutas silvestres/i],
   ['Cherry Sakura', /sakura|cherry & blossom|\bkers|kirsche|wiśnia/i],
+  ['Cherry', /cherry|csereszny|cereza|cerise|čerešň|třešeň|チェリー/i],
+  ['Pomegranate', /pomegranate|гранат|granaatõun|granatapfel|grenade|melograno/i],
   ['Iced Gummy Bear', /gummy/i],
   ['Iced Vanilla Berry', /vanil|ledová borůvka|mûre givrée/i],
   ['Glacier Ice / Frosty Raspberry', /gletschereis|frosty raspberry|mroźna malina|glacier/i],
   ['Strawberry & Peach', /morango & pêssego/i],
   ['Passion Fruit & Melon', /maracujá & melão/i],
   ['Exotic Passionfruit', /passion|maracuj/i],
-  ['Strawberry Apricot', /aprik|abrik|apricot|albaricoque|marille|caise|βερίκοκο/i],
+  ['Strawberry Apricot', /aprik|abrik|apricot|albaricoque|marille|caise|βερίκοκο|ərik/i],
   ['Sudachi Lime', /sudachi|酢橘/i],
   ['White Peach', /white peach|pesca bianca|weisser pfirsich|witte perzik|hvid fersken|valkoinen persikka|biała brzoskwinia|biela broskyňa|bílá broskev|白桃/i],
   ['Peach', /durazno|pêssego|piersica|peach/i],
@@ -110,6 +112,12 @@ function classify(e) {
   return { flavor: sugarfree ? `${flavor} Sugarfree` : flavor, sugarfree };
 }
 
+// The first flavor named anywhere in a text, e.g. an article headline.
+function flavorIn(text) {
+  for (const [f, re] of FLAVORS) if (re.test(String(text || ''))) return f;
+  return '';
+}
+
 // "red-bull-yellow-edition-sugarfree" -> "Yellow Edition"
 function editionName(slug) {
   const s = String(slug || '').replace(/^red-bull-?/, '').replace(/-?(sugarfree|fara-zahar)$/, '');
@@ -118,4 +126,4 @@ function editionName(slug) {
   return s.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
 }
 
-module.exports = { classify, editionName };
+module.exports = { classify, editionName, flavorIn };
