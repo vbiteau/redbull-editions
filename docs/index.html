@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Bull Editions of the World — fan tracker</title>
+<meta name="description" content="Every Red Bull edition and flavor, country by country. Updated daily. Fan project, not affiliated with Red Bull.">
+<style>
+  :root { --bg:#0f1420; --card:#1a2133; --text:#eef1f7; --muted:#9aa4b8; --accent:#ffcc00; --new:#e4002b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:24px 16px 8px; max-width:1100px; margin:auto; }
+  h1 { margin:0 0 4px; font-size:1.6rem; }
+  .sub { color:var(--muted); margin:0; font-size:.95rem; }
+  .controls { display:flex; flex-wrap:wrap; gap:8px; max-width:1100px; margin:12px auto; padding:0 16px; }
+  input, select { background:var(--card); color:var(--text); border:1px solid #2c3550; border-radius:8px; padding:10px 12px; font-size:1rem; }
+  input { flex:1 1 220px; }
+  .stats { max-width:1100px; margin:0 auto; padding:0 16px; color:var(--muted); font-size:.9rem; }
+  main { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:12px; max-width:1100px; margin:12px auto 40px; padding:0 16px; }
+  .card { background:var(--card); border-radius:12px; overflow:hidden; text-decoration:none; color:inherit; display:flex; flex-direction:column; position:relative; }
+  .card img { width:100%; aspect-ratio:1/1; object-fit:contain; background:#fff; }
+  .card .ph { width:100%; aspect-ratio:1/1; display:grid; place-items:center; background:#232b40; color:var(--muted); font-size:2rem; }
+  .card .body { padding:10px; }
+  .card .name { font-weight:600; font-size:.95rem; line-height:1.25; }
+  .card .meta { color:var(--muted); font-size:.8rem; margin-top:4px; }
+  .badge { position:absolute; top:8px; left:8px; background:var(--new); color:#fff; font-size:.7rem; font-weight:700; padding:3px 7px; border-radius:6px; }
+  footer { color:var(--muted); font-size:.8rem; text-align:center; padding:20px; }
+  .empty { grid-column:1/-1; color:var(--muted); text-align:center; padding:40px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Red Bull Editions of the World</h1>
+  <p class="sub">Every edition we can find, country by country. Checked daily.</p>
+</header>
+<div class="controls">
+  <input id="q" type="search" placeholder="Search flavor or edition…">
+  <select id="country"><option value="">All countries</option></select>
+  <select id="sort">
+    <option value="new">Newest first</option>
+    <option value="name">Name A–Z</option>
+    <option value="country">Country</option>
+  </select>
+</div>
+<div class="stats" id="stats"></div>
+<main id="grid"><div class="empty">Loading…</div></main>
+<footer>Fan project. Not affiliated with, endorsed by or sponsored by Red Bull GmbH. Product names and images belong to their owners.</footer>
+<script>
+  const NEW_DAYS = 14;
+  const grid = document.getElementById('grid');
+  const q = document.getElementById('q'), countrySel = document.getElementById('country'), sortSel = document.getElementById('sort');
+  let items = [];
+  const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const isNew = (d) => (Date.now() - new Date(d)) / 864e5 <= NEW_DAYS;
+
+  function render() {
+    const term = q.value.trim().toLowerCase(), c = countrySel.value;
+    let list = items.filter((e) => (!c || e.country === c) &&
+      (!term || `${e.name} ${e.slug} ${e.country}`.toLowerCase().includes(term)));
+    const s = sortSel.value;
+    list.sort((a, b) => s === 'name' ? a.name.localeCompare(b.name)
+      : s === 'country' ? a.country.localeCompare(b.country) || a.name.localeCompare(b.name)
+      : b.first_seen.localeCompare(a.first_seen) || a.name.localeCompare(b.name));
+    document.getElementById('stats').textContent =
+      `${list.length} of ${items.length} editions · ${new Set(items.map((e) => e.country)).size} countries`;
+    grid.innerHTML = list.length ? list.map((e) => `
+      <a class="card" href="${esc(e.url)}" target="_blank" rel="noopener">
+        ${isNew(e.first_seen) ? '<span class="badge">NEW</span>' : ''}
+        ${e.image ? `<img loading="lazy" src="${esc(e.image)}" alt="${esc(e.name)}">` : '<div class="ph">🥫</div>'}
+        <div class="body">
+          <div class="name">${esc(e.name)}</div>
+          <div class="meta">📍 ${esc(e.country)} · since ${esc(e.first_seen)}</div>
+        </div>
+      </a>`).join('') : '<div class="empty">No editions yet. The first daily run fills this in.</div>';
+  }
+
+  fetch('editions.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : []).catch(() => []).then((data) => {
+    items = data;
+    [...new Set(items.map((e) => e.country))].sort().forEach((c) => countrySel.add(new Option(c, c)));
+    render();
+  });
+  [q, countrySel, sortSel].forEach((el) => el.addEventListener('input', render));
+</script>
+</body>
+</html>
