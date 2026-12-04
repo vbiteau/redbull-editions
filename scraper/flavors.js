@@ -9,7 +9,7 @@ const FLAVORS = [
   ['Blueberry & Vanilla', /blueberry e baunilha/i],
   ['Cherry & Vanilla', /cereja & baunilha/i],
   ['Cherry & Forest Fruits', /cherry and forest|cereja & frutas silvestres/i],
-  ['Cherry Sakura', /sakura|cherry & blossom|kers|kirsche|wiśnia/i],
+  ['Cherry Sakura', /sakura|cherry & blossom|\bkers|kirsche|wiśnia/i],
   ['Iced Gummy Bear', /gummy/i],
   ['Iced Vanilla Berry', /vanil|ledová borůvka|mûre givrée/i],
   ['Glacier Ice / Frosty Raspberry', /gletschereis|frosty raspberry|mroźna malina|glacier/i],
@@ -72,6 +72,13 @@ const SLUG_FALLBACK = [
   [/^iarna/, 'Pistachio & Berries'], [/^fructe-de-padure/, 'Forest Berries'],
 ];
 
+// A broad flavor name can hide a specific one: Red Bull's description settles it.
+const REFINE = [
+  ['Peach', 'White Peach', /white peach|pêche blanche|melocotón blanco|piersică albă|λευκό ροδάκινο|vit persika|weiß|witte perzik|hvid fersken|白桃/i],
+  ['Apple', 'Fuji Apple & Ginger', /fuji|ginger|ジンジャー|zencefil|gember|ingwer/i],
+  ['Grape', 'Kyoho Grape', /kyoho|巨峰/i],
+];
+
 const SUGARFREE = /sugarfree|sugar-free|fara-zahar|sin az[uú]car|sem a[cç][uú]car|ohne zucker|zonder suiker|uden sukker|utan socker|uten sukker|bez cukru|cukor nélkül|ilman sokeria|fără zahăr|sans sucre/i;
 
 // The part of a name after "Edition:" etc., without "– Energy drink" style endings.
@@ -88,6 +95,7 @@ function classify(e) {
   let flavor = null;
   for (const [f, re] of FLAVORS) if (re.test(text)) { flavor = f; break; }
   if (!flavor) for (const [re, f] of SLUG_FALLBACK) if (re.test(slug)) { flavor = f; break; }
+  for (const [from, to, re] of REFINE) if (flavor === from && re.test(e.description || '')) flavor = to;
   if (!flavor && e.description) {
     // Last resort: the page description often names the flavor.
     for (const [f, re] of FLAVORS) if (re.test(e.description)) { flavor = f; break; }
@@ -105,6 +113,7 @@ function classify(e) {
 // "red-bull-yellow-edition-sugarfree" -> "Yellow Edition"
 function editionName(slug) {
   const s = String(slug || '').replace(/^red-bull-?/, '').replace(/-?(sugarfree|fara-zahar)$/, '');
+  if (/resealable-bottle/.test(s)) return 'Aluminium Bottle';
   if (!/edition/.test(s)) return '';
   return s.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
 }

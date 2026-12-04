@@ -25,7 +25,7 @@
     "first_seen": "2026-12-04",
     "last_seen": "2026-12-04",
     "name_en": "Apple Edition",
-    "flavor": "Apple",
+    "flavor": "Fuji Apple & Ginger",
     "sugarfree": false,
     "edition": "Apple Edition"
   },
@@ -55,7 +55,7 @@
     "first_seen": "2026-12-04",
     "last_seen": "2026-12-04",
     "name_en": "Peach Edition",
-    "flavor": "Peach",
+    "flavor": "White Peach",
     "sugarfree": false,
     "edition": "Peach Edition"
   },
@@ -250,7 +250,7 @@
     "first_seen": "2026-12-04",
     "last_seen": "2026-12-04",
     "name_en": "Peach Edition Sugarfree",
-    "flavor": "Peach Sugarfree",
+    "flavor": "White Peach Sugarfree",
     "sugarfree": true,
     "edition": "Peach Edition"
   },
@@ -295,7 +295,7 @@
     "first_seen": "2026-12-04",
     "last_seen": "2026-12-04",
     "name_en": "Apple Edition",
-    "flavor": "Apple",
+    "flavor": "Fuji Apple & Ginger",
     "sugarfree": false,
     "edition": "Apple Edition"
   },
@@ -355,7 +355,7 @@
     "first_seen": "2026-12-04",
     "last_seen": "2026-12-04",
     "name_en": "Grape Edition",
-    "flavor": "Grape",
+    "flavor": "Kyoho Grape",
     "sugarfree": false,
     "edition": "Grape Edition"
   },
@@ -402,7 +402,7 @@
     "name_en": "Energy Drink Resealable Bottle",
     "flavor": "Original",
     "sugarfree": false,
-    "edition": ""
+    "edition": "Aluminium Bottle"
   },
   "https://www.redbull.com/ca-en/energydrink/products/red-bull-winter-edition": {
     "url": "https://www.redbull.com/ca-en/energydrink/products/red-bull-winter-edition",
@@ -430,7 +430,7 @@
     "description": "The Red Bull Apple Edition gives you wiiings with the taste of Fuji apples and the warm spiciness of ginger. Enjoy the energy drink made from high-quality ingredients! Learn more!",
     "first_seen": "2026-12-04",
     "last_seen": "2026-12-04",
-    "flavor": "Apple",
+    "flavor": "Fuji Apple & Ginger",
     "sugarfree": false,
     "edition": "Apple Edition"
   },
@@ -460,7 +460,7 @@
     "description": "The Red Bull Peach Edition gives you wiiings with the taste of white peach, a touch of citrus peel and floral notes. Enjoy the energy drink made from high-quality ingredients.",
     "first_seen": "2026-12-04",
     "last_seen": "2026-12-04",
-    "flavor": "Peach",
+    "flavor": "White Peach",
     "sugarfree": false,
     "edition": "Peach Edition"
   },
@@ -505,7 +505,7 @@
     "description": "The Red Bull Peach Edition Sugarfree offers the taste of white peach with a touch of citrus peel and floral notes. Enjoy the sugar-free energy drink made from high-quality ingredients. ",
     "first_seen": "2026-12-04",
     "last_seen": "2026-12-04",
-    "flavor": "Peach Sugarfree",
+    "flavor": "White Peach Sugarfree",
     "sugarfree": true,
     "edition": "Peach Edition"
   },
@@ -1555,7 +1555,7 @@
     "description": "The Red Bull Apple Edition Sugarfree with the taste of Fuji apples and the warm spiciness of ginger. Enjoy the energy drink made from high-quality ingredients. Learn more!",
     "first_seen": "2026-12-04",
     "last_seen": "2026-12-04",
-    "flavor": "Apple Sugarfree",
+    "flavor": "Fuji Apple & Ginger Sugarfree",
     "sugarfree": true,
     "edition": "Apple Edition"
   },
@@ -2515,7 +2515,7 @@
     "description": "Red Bull Peach Edition te donne des aiiiles avec son goût extraordinaire de pêche blanche, sublimée par un zeste d'agrumes et de subtiles notes florales. Découvre cette boisson énergisante composée d'ingrédients de haute qualité. En savoir plus ! ",
     "first_seen": "2026-12-04",
     "last_seen": "2026-12-04",
-    "flavor": "Peach",
+    "flavor": "White Peach",
     "sugarfree": false,
     "edition": "Peach Edition"
   },
@@ -3310,7 +3310,7 @@
     "description": "Red Bull Peach Edition te da aaalas con el refrescante sabor a melocotón blanco. Disfruta de una bebida energética elaborada con ingredientes de alta calidad.",
     "first_seen": "2026-12-04",
     "last_seen": "2026-12-04",
-    "flavor": "Peach",
+    "flavor": "White Peach",
     "sugarfree": false,
     "edition": "Peach Edition"
   },
@@ -4360,7 +4360,7 @@
     "description": "Red Bull Piersică îți dă aaaripi cu aroma de piersică albă, notele subtile de coajă de citrice și accentele florale. Savurează o băutură energizantă din ingrediente de înaltă calitate. Descoperă mai multe!   ",
     "first_seen": "2026-12-04",
     "last_seen": "2026-12-04",
-    "flavor": "Peach",
+    "flavor": "White Peach",
     "sugarfree": false,
     "edition": ""
   },
@@ -4465,7 +4465,7 @@
     "description": "Το Red Bull Peach Edition δίνει φτεράαα, με γεύση λευκό ροδάκινο. Απόλαυσε το energy drink, με υψηλής ποιότητας συστατικά.",
     "first_seen": "2026-12-04",
     "last_seen": "2026-12-04",
-    "flavor": "Peach",
+    "flavor": "White Peach",
     "sugarfree": false,
     "edition": "Peach Edition"
   },
@@ -4690,7 +4690,7 @@
     "description": "Faydaları orijinal Red Bull Enerji içeceği ile aynı - sadece şekersiz. Daha fazla bilgi edin!",
     "first_seen": "2026-12-04",
     "last_seen": "2026-12-04",
-    "flavor": "Cherry Sakura Sugarfree",
+    "flavor": "Sugarfree",
     "sugarfree": true,
     "edition": ""
   },
@@ -4705,7 +4705,7 @@
     "description": "Red Bull Pink Edition Sugarfree, ahududu lezzeti sunar. Yüksek kaliteli bileşenlerden üretilen şekersiz enerji içeceğinin tadını çıkar. Daha fazla bilgi edin!",
     "first_seen": "2026-12-04",
     "last_seen": "2026-12-04",
-    "flavor": "Cherry Sakura Sugarfree",
+    "flavor": "Forest Berries Sugarfree",
     "sugarfree": true,
     "edition": "Pink Edition"
   },
@@ -4780,7 +4780,7 @@
     "description": "Red Bull Peach Edition ger dig viiingar med smak av vit persika och fräscha noter av citrus. Njut av energidrycken med ingredienser av hög kvalite.",
     "first_seen": "2026-12-04",
     "last_seen": "2026-12-04",
-    "flavor": "Peach",
+    "flavor": "White Peach",
     "sugarfree": false,
     "edition": "Peach Edition"
   },
@@ -4795,7 +4795,7 @@
     "description": "Red Bull Peach Edition Sugarfree med smak av vit persika och fräscha noter av citrus. Njut av den sockerfria energidrycken gjord av ingredienser av hög kvalité.",
     "first_seen": "2026-12-04",
     "last_seen": "2026-12-04",
-    "flavor": "Peach Sugarfree",
+    "flavor": "White Peach Sugarfree",
     "sugarfree": true,
     "edition": "Peach Edition"
   },
@@ -5680,7 +5680,7 @@
     "description": "The Red Bull Peach Edition gives you wiiings with the taste of white peach, a touch of citrus peel and floral notes. Enjoy the energy drink made from high-quality ingredients.",
     "first_seen": "2026-12-04",
     "last_seen": "2026-12-04",
-    "flavor": "Peach",
+    "flavor": "White Peach",
     "sugarfree": false,
     "edition": "Peach Edition"
   },
@@ -6115,7 +6115,7 @@
     "description": "Red Bull Peach Edition gives you wiiings with the taste of white peach with a touch of citrus peel and floral notes. Try now the energy drink with a combination of high-quality ingredients!",
     "first_seen": "2026-12-04",
     "last_seen": "2026-12-04",
-    "flavor": "Peach",
+    "flavor": "White Peach",
     "sugarfree": false,
     "edition": "Peach Edition"
   },
@@ -6160,7 +6160,7 @@
     "description": "The Red Bull Peach Edition gives you wiiings with the taste of white peach, a touch of citrus peel and floral notes. Enjoy the energy drink made from high-quality ingredients.",
     "first_seen": "2026-12-04",
     "last_seen": "2026-12-04",
-    "flavor": "Peach",
+    "flavor": "White Peach",
     "sugarfree": false,
     "edition": "Peach Edition"
   },
