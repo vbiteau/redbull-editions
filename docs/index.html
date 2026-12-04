@@ -56,7 +56,7 @@
   function render() {
     const term = q.value.trim().toLowerCase(), c = countrySel.value;
     let list = items.filter((e) => (!c || e.country === c) &&
-      (!term || `${e.name} ${e.slug} ${e.country}`.toLowerCase().includes(term)));
+      (!term || `${e.name} ${e.name_en || ''} ${e.slug} ${e.country}`.toLowerCase().includes(term)));
     const s = sortSel.value;
     list.sort((a, b) => s === 'name' ? a.name.localeCompare(b.name)
       : s === 'country' ? a.country.localeCompare(b.country) || a.name.localeCompare(b.name)
@@ -69,6 +69,7 @@
         ${e.image ? `<img loading="lazy" src="${esc(e.image)}" alt="${esc(e.name)}">` : '<div class="ph">🥫</div>'}
         <div class="body">
           <div class="name">${esc(e.name)}</div>
+          ${e.name_en && !/^[\x00-\x7F]*$/.test(e.name) ? `<div class="meta">${esc(e.name_en)}</div>` : ''}
           <div class="meta">📍 ${esc(e.country)} · since ${esc(e.first_seen)}</div>
         </div>
       </a>`).join('') : '<div class="empty">No editions yet. The first daily run fills this in.</div>';

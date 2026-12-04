@@ -25,6 +25,23 @@ const HIDDEN_FILE = path.join(ROOT, 'data', 'hidden.json');
 const REPORT_FILE = path.join(ROOT, 'data', 'last-run.json');
 const SITE_FILE = path.join(ROOT, 'docs', 'editions.json');
 
+// Listing/category pages, not individual cans.
+const isListingPage = (slug) => /-energy-drinks$/.test(slug || '');
+
+// "Red Bull Amber Edition | Strawberry-Apricot | Energy Drink" -> "Red Bull Amber Edition – Strawberry-Apricot"
+function cleanName(raw) {
+  const junk = /^(energy ?drink.*|red bull|エナジードリンク|.*wiiings.*)$/i;
+  const parts = String(raw || '').split(/\s*[|｜]\s*/).map((x) => x.trim()).filter((x) => x && !junk.test(x));
+  return (parts.join(' – ') || String(raw || '').trim())
+    .replace(/:\s*(energy drink.*|wiiings.*|red bull.*)$/i, '')
+    .replace(/\s*energy drink\*?\s*(without sugar)?$/i, (m, ns) => (ns ? ' (sugarfree)' : ''))
+    .trim();
+}
+
+// "red-bull-muscat-edition-sugarfree" -> "Muscat Edition Sugarfree"
+const englishFromSlug = (slug) => String(slug || '').replace(/^red-bull-?/, '').split('-').filter(Boolean)
+  .map((w) => w[0].toUpperCase() + w.slice(1)).join(' ') || 'Original';
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const today = new Date().toISOString().slice(0, 10);
 const readJson = (f, fallback) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : fallback);
@@ -107,12 +124,14 @@ async function crawlLocale(browser, { locale, country }, disallows) {
         if (!seen.has(lu)) queue.push(lu);
         if ((l.img || l.alt) && !cardHints.has(lu)) cardHints.set(lu, { name: l.alt || l.text, image: l.img });
       }
-      if (finalPath.replace(/\/$/, '') !== prefix) {
+      const slug = finalPath.split('/').filter(Boolean).pop();
+      if (finalPath.replace(/\/$/, '') !== prefix && !isListingPage(slug)) {
         const key = cleanUrl(info.finalUrl);
         found.set(key, {
           url: key, locale, country,
-          slug: finalPath.split('/').filter(Boolean).pop(),
-          name: info.h1 || info.title,
+          slug,
+          name: cleanName(info.h1 || info.title),
+          name_en: englishFromSlug(slug),
           image: info.image,
           description: info.description,
         });
@@ -184,6 +203,12 @@ async function sendTelegram(items) {
     console.log(`  visited ${r.visited}, found ${r.entries.length}, errors ${r.errors.length}`);
   }
   await browser.close();
+
+  // Clean up older entries too: drop listing pages, re-clean names.
+  for (const [u, e] of Object.entries(db)) {
+    if (isListingPage(e.slug)) { delete db[u]; continue; }
+    e.name = cleanName(e.name); e.name_en = englishFromSlug(e.slug);
+  }
 
   report.new = newItems.map((e) => e.url);
   writeJson(DATA_FILE, db);
