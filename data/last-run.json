@@ -5,43 +5,18 @@
   "locales": {
     "us-en": {
       "country": "United States",
-      "products": 39,
-      "opened": 20,
-      "errors": []
-    },
-    "jp-ja": {
-      "country": "Japan",
-      "products": 15,
-      "opened": 7,
-      "errors": []
-    },
-    "pe-es": {
-      "country": "Peru",
-      "products": 10,
-      "opened": 10,
+      "products": 20,
+      "opened": 1,
+      "via_browser": 1,
       "errors": []
     }
   },
   "problems": [],
   "gaps": {
-    "flavor_not_stated": [
-      "United States: ",
-      "United States: Red Bull Energy Drink: Ingredients",
-      "United States: Red Bull Sugarfree: Ingredients",
-      "United States: Red Bull Zero: Ingredients",
-      "United States: Red Bull Red Edition: Ingredients",
-      "United States: Red Bull Yellow Edition: Ingredients",
-      "United States: Red Bull Summer Edition: Ingredients",
-      "United States: Red Bull Winter Edition: Ingredients",
-      "United States: Red Bull Winter Edition Sugarfree: Ingredients",
-      "Japan: レッドブル エナジードリンクの 原材料",
-      "Japan: レッドブル シュガーフリーの原材料",
-      "Peru: Red Bull Zero: Ingredientes",
-      "Peru: Red Bull Energy Drink: Ingredientes",
-      "Peru: Red Bull Sugarfree: Ingredientes",
-      "Peru: Red Bull Lila Edition Sugarfree: Ingredientes",
-      "Peru: Red Bull Red Edition: Ingredientes"
+    "possible_upcoming": [
+      "United States: https://www.redbull.com/us-en/energydrink/products/red-bull-summer-edition"
     ],
+    "flavor_not_stated": [],
     "no_image": [
       "Portugal: Red Bull Açai Edition Sugarfree: Aaasas sem açúcar",
       "Romania: Red Bull Iarnă: Fistic și Fructe de Pădure – Băutură Energizantă",
@@ -49,76 +24,10 @@
       "Romania: Red Bull Fructe de Pădure fără zahăr: aromă savuroasă de fructe de padure.",
       "Sweden: Red Bull Winter Edition Sugarfree: Pistage-Bärsmak",
       "Finland: Red Bull Winter Edition: Pistachio & Berries – Energiajuoma",
-      "Finland: Red Bull Winter Edition Sugarfree: Pistachio & Berries – Energiajuoma",
-      "United States: Red Bull Sugarfree: Ingredients",
-      "United States: Red Bull Zero: Ingredients",
-      "United States: Red Bull Peach Edition: Ingredients",
-      "United States: Red Bull Peach Edition Sugarfree: Ingredients",
-      "United States: Red Bull Red Edition: Ingredients",
-      "United States: Red Bull Yellow Edition: Ingredients",
-      "United States: Red Bull Coconut Edition: Ingredients",
-      "United States: Red Bull Summer Edition: Ingredients",
-      "United States: Red Bull Pink Edition: Ingredients",
-      "United States: Red Bull Apple Edition: Ingredients",
-      "United States: Red Bull Iced Edition: Ingredients",
-      "United States: Red Bull Winter Edition: Ingredients",
-      "United States: Red Bull Pink Edition Sugarfree: Ingredients",
-      "United States: Red Bull Iced Edition Sugarfree: Ingredients",
-      "United States: Red Bull Winter Edition Sugarfree: Ingredients",
-      "United States: Red Bull Amber Edition: Ingredients",
-      "Japan: レッドブル シュガーフリーの原材料",
-      "Japan: 「すだちエディション」 エナジードリンクの原材料",
-      "Japan: レッドブル チェリーエディション 原材料",
-      "Japan: 「レッドブル グリーンエディション」 エナジードリンクの原材料",
-      "Japan: レッドブル アップルエディション 原材料",
-      "Japan: レッドブル パープルエディション 原材料",
-      "Peru: Red Bull Zero: Ingredientes",
-      "Peru: Red Bull Sugarfree: Ingredientes",
-      "Peru: Red Bull Lila Edition Sugarfree: Ingredientes",
-      "Peru: Red Bull Red Edition: Ingredientes"
+      "Finland: Red Bull Winter Edition Sugarfree: Pistachio & Berries – Energiajuoma"
     ],
-    "new_flavors": [
-      "Summer Edition (flavor not stated)",
-      "Energy Drink Ingredients List (flavor not stated)",
-      "Sugarfree Ingredients List (flavor not stated) Sugarfree",
-      "Zero Ingredients List (flavor not stated)",
-      "Red Edition Ingredients List (flavor not stated)",
-      "Yellow Edition Ingredients List (flavor not stated)",
-      "Summer Edition Sugarfree Ingredients List (flavor not stated) Sugarfree",
-      "Apple",
-      "Winter Edition Ingredients List (flavor not stated)",
-      "Winter Edition Sugarfree Ingredients List (flavor not stated) Sugarfree",
-      "Lila Edition Sugarfree Ingredients List (flavor not stated) Sugarfree"
-    ]
+    "new_flavors": []
   },
-  "opened_pages": 37,
-  "new": [
-    "https://www.redbull.com/us-en/energydrink/products/red-bull-summer-edition",
-    "https://www.redbull.com/us-en/energydrink/products/red-bull-energy-drink-ingredients-list",
-    "https://www.redbull.com/us-en/energydrink/products/red-bull-sugarfree-ingredients-list",
-    "https://www.redbull.com/us-en/energydrink/products/red-bull-zero-ingredients-list",
-    "https://www.redbull.com/us-en/energydrink/products/red-bull-peach-edition-ingredients-list",
-    "https://www.redbull.com/us-en/energydrink/products/red-bull-peach-edition-sugarfree-ingredients-list",
-    "https://www.redbull.com/us-en/energydrink/products/red-bull-red-edition-ingredients-list",
-    "https://www.redbull.com/us-en/energydrink/products/red-bull-yellow-edition-ingredients-list",
-    "https://www.redbull.com/us-en/energydrink/products/red-bull-coconut-edition-ingredients-list",
-    "https://www.redbull.com/us-en/energydrink/products/red-bull-summer-edition-sugarfree-ingredients-list",
-    "https://www.redbull.com/us-en/energydrink/products/red-bull-pink-edition-ingredients-list",
-    "https://www.redbull.com/us-en/energydrink/products/red-bull-sea-blue-edition-ingredients-list",
-    "https://www.redbull.com/us-en/energydrink/products/red-bull-apple-edition-ingredients-list",
-    "https://www.redbull.com/us-en/energydrink/products/red-bull-iced-edition-ingredients-list",
-    "https://www.redbull.com/us-en/energydrink/products/red-bull-winter-edition-ingredients-list",
-    "https://www.redbull.com/us-en/energydrink/products/red-bull-sea-blue-edition-sugarfree-ingredients-list",
-    "https://www.redbull.com/us-en/energydrink/products/red-bull-pink-edition-sugarfree-ingredients-list",
-    "https://www.redbull.com/us-en/energydrink/products/red-bull-iced-edition-sugarfree-ingredients-list",
-    "https://www.redbull.com/us-en/energydrink/products/red-bull-winter-edition-sugarfree-ingredients-list",
-    "https://www.redbull.com/us-en/energydrink/products/red-bull-amber-edition-ingredients-list",
-    "https://www.redbull.com/jp-ja/energydrink/products/red-bull-energy-drink-ingredients-list",
-    "https://www.redbull.com/jp-ja/energydrink/products/red-bull-sugarfree-ingredients-list",
-    "https://www.redbull.com/jp-ja/energydrink/products/red-bull-sudachi-edition-ingredients-list",
-    "https://www.redbull.com/jp-ja/energydrink/products/red-bull-cherry-edition-ingredients-list",
-    "https://www.redbull.com/jp-ja/energydrink/products/red-bull-muscat-edition-ingredients-list",
-    "https://www.redbull.com/jp-ja/energydrink/products/red-bull-apple-edition-ingredients-list",
-    "https://www.redbull.com/jp-ja/energydrink/products/red-bull-grape-edition-ingredients-list"
-  ]
+  "opened_pages": 1,
+  "new": []
 }
