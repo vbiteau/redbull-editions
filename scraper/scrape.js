@@ -1,24 +1,28 @@
 // Daily Red Bull editions scraper.
-// Visits each country's Red Bull "energydrink" section, records every product
-// page it finds, flags pages it has never seen before as new, and (optionally)
-// posts the new ones to a Telegram channel.
+// Reads each country's product sitemap (one small file per country), opens only
+// product pages that are new or changed, flags new editions, and posts them to
+// Telegram. Safety checks stop a bad day on Red Bull's site from marking cans
+// as discontinued.
 //
 // Env:
-//   BASE_URL              default https://www.redbull.com (override for testing)
-//   TELEGRAM_BOT_TOKEN    optional; alerts are skipped without it
-//   TELEGRAM_CHAT_ID      optional; e.g. @your_channel
-//   ONLY_LOCALES          optional comma list, e.g. "us-en,jp-ja"
-//   MAX_PAGES_PER_LOCALE  default 40
+//   BASE_URL                default https://www.redbull.com (override for testing)
+//   TELEGRAM_BOT_TOKEN      optional; alerts are skipped without it
+//   TELEGRAM_CHAT_ID        optional; public channel, e.g. @your_channel
+//   TELEGRAM_ADMIN_CHAT_ID  optional; private chat for the run's problems and gaps
+//   ONLY_LOCALES            optional comma list, e.g. "us-en,jp-ja"
+//   REPROCESS_ONLY          optional; skip the web, just re-clean existing data
 
 const fs = require('fs');
 const path = require('path');
-const { chromium } = require('playwright');
+const { execSync } = require('child_process');
 const { classify, editionName } = require('./flavors');
 
 const ROOT = path.join(__dirname, '..');
 const BASE = (process.env.BASE_URL || 'https://www.redbull.com').replace(/\/$/, '');
-const MAX_PAGES = Number(process.env.MAX_PAGES_PER_LOCALE || 40);
-const DELAY_MS = 1500; // be polite: one request every 1.5 s
+const DELAY_MS = 1000;      // be polite: at most one page a second
+const GRACE_DAYS = 2;       // a can must be missing this many days before it counts as gone
+const MIN_SHARE = 0.5;      // a country suddenly listing under half its cans is treated as a site problem
+const IMAGE_RETRY_DAYS = 7; // look again for missing images weekly
 const UA = 'Mozilla/5.0 (compatible; redbull-editions-fan-tracker/0.1)';
 
 const DATA_FILE = path.join(ROOT, 'data', 'editions.json');
@@ -74,6 +78,7 @@ function pickImage(slug, ogImage, candidates) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const today = new Date().toISOString().slice(0, 10);
+const daysAgo = (d) => Math.round((new Date(today) - new Date(d)) / 864e5);
 const readJson = (f, fallback) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : fallback);
 const writeJson = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(v, null, 2) + '\n'); };
 
@@ -95,92 +100,95 @@ async function loadDisallows() {
   } catch { return []; }
 }
 
-function cleanUrl(href) {
-  const u = new URL(href, BASE);
-  u.hash = ''; u.search = '';
-  return u.toString().replace(/\/$/, '');
-}
-
-async function scrapePage(page, url) {
-  const res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
-  await page.waitForTimeout(2000); // let client-side content render
-  const status = res ? res.status() : 0;
-  const info = await page.evaluate(() => {
-    const meta = (p) => document.querySelector(`meta[property="${p}"], meta[name="${p}"]`)?.content || '';
-    const h1 = document.querySelector('h1')?.textContent?.trim() || '';
-    const links = [...document.querySelectorAll('a[href]')].map((a) => {
-      const img = a.querySelector('img');
-      return {
-        href: a.href,
-        text: (a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 120),
-        img: img ? (img.currentSrc || img.src || '') : '',
-        alt: img ? (img.alt || '') : '',
-      };
-    });
-    // Every image URL anywhere in the page (img tags, srcsets, embedded JSON).
-    const html = document.documentElement.outerHTML;
-    const images = [...new Set(html.match(/https?:(?:\/\/|%2F%2F)[^"'\s)\\<>]+?\.(?:png|jpe?g|webp)/gi) || [])];
-    return { title: meta('og:title') || document.title, h1, image: meta('og:image'), description: meta('og:description'), links, images };
-  });
-  return { status, finalUrl: page.url(), ...info };
-}
-
-async function crawlLocale(browser, { locale, country }, disallows) {
-  const prefix = `/${locale}/energydrink`;
-  const start = `${BASE}${prefix}`;
-  const context = await browser.newContext({ userAgent: UA, locale: locale.replace(/-.*/, '') });
-  const page = await context.newPage();
-  const queue = [start];
-  const seen = new Set();
-  const found = new Map(); // url -> entry
-  const cardHints = new Map(); // url -> {name, image} from listing cards
-  let visited = 0; const errors = [];
-
-  while (queue.length && visited < MAX_PAGES) {
-    const url = queue.shift();
-    if (seen.has(url)) continue;
-    seen.add(url);
-    const p = new URL(url).pathname;
-    if (disallows.some((d) => p.startsWith(d))) { errors.push(`robots disallow: ${p}`); continue; }
+async function getText(url) {
+  for (let i = 1; i <= 3; i++) {
     try {
-      const info = await scrapePage(page, url);
-      visited++;
-      if (info.status >= 400) { errors.push(`${info.status} ${url}`); await sleep(DELAY_MS); continue; }
-      const finalPath = new URL(info.finalUrl).pathname;
-      // Redirected out of this locale (e.g. country has no site): stop here.
-      if (!finalPath.startsWith(`/${locale}/`)) { errors.push(`redirected to ${finalPath}`); break; }
+      const res = await fetch(url, { headers: { 'User-Agent': UA } });
+      if (res.ok) return await res.text();
+      if (res.status === 404) return null;
+    } catch {}
+    await sleep(2000 * i);
+  }
+  throw new Error(`could not fetch ${url}`);
+}
 
-      for (const l of info.links) {
-        let lu; try { lu = cleanUrl(l.href); } catch { continue; }
-        const lp = new URL(lu).pathname;
-        if (!lu.startsWith(BASE) || !lp.startsWith(prefix)) continue;
-        if (!seen.has(lu)) queue.push(lu);
-        if ((l.img || l.alt) && !cardHints.has(lu)) cardHints.set(lu, { name: l.alt || l.text, image: l.img });
-      }
-      const slug = finalPath.split('/').filter(Boolean).pop();
-      if (finalPath.replace(/\/$/, '') !== prefix && !isListingPage(slug)) {
-        const key = cleanUrl(info.finalUrl);
-        found.set(key, {
-          url: key, locale, country,
-          slug,
-          name: cleanName(info.h1 || info.title),
-          name_en: englishFromSlug(slug),
-          image: pickImage(slug, info.image, [...info.images, cardHints.get(cleanUrl(info.finalUrl))?.image || '']),
-          description: info.description,
-        });
-      }
-    } catch (e) {
-      errors.push(`${url}: ${e.message.split('\n')[0]}`);
+// Every country site Red Bull lists, one locale per country.
+async function discoverLocales(known) {
+  const regionName = new Intl.DisplayNames(['en'], { type: 'region' });
+  const byCode = {};
+  for (const c of known) byCode[c.locale.split('-')[0]] = c;
+  let listed = [];
+  try {
+    const xml = await getText(`${BASE}/pcs-sitemap.xml`);
+    listed = [...(xml || '').matchAll(/<loc>[^<]*?\/([a-z]{2,3}-[a-z]{2})\/energydrink\/sitemap\.xml<\/loc>/g)].map((m) => m[1]);
+  } catch {}
+  for (const locale of listed) {
+    const cc = locale.split('-')[0];
+    if (['int', 'mea', 'eu', 'car'].includes(cc) || byCode[cc]) continue; // regional sites, or country already covered
+    const sameCountry = listed.filter((l) => l.startsWith(cc + '-'));
+    const pick = sameCountry.find((l) => l.endsWith('-en')) || sameCountry[0];
+    let country = cc.toUpperCase();
+    try { country = regionName.of(cc.toUpperCase()); } catch {}
+    byCode[cc] = { locale: pick, country };
+  }
+  return Object.values(byCode);
+}
+
+// The product pages in one country's sitemap, with Red Bull's "last changed" date.
+async function sitemapProducts(locale, disallows) {
+  const xml = await getText(`${BASE}/${locale}/energydrink/sitemap.xml`);
+  if (xml === null) return null;
+  const out = new Map();
+  for (const m of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const loc = (m[1].match(/<loc>([^<]+)<\/loc>/) || [])[1];
+    if (!loc) continue;
+    const u = new URL(loc.replace(/&amp;/g, '&'), BASE);
+    const parts = u.pathname.replace(/\/$/, '').split('/');
+    if (parts[1] !== locale || parts[2] !== 'energydrink' || parts[3] !== 'products' || parts.length !== 5) continue;
+    if (isListingPage(parts[4]) || disallows.some((d) => u.pathname.startsWith(d))) continue;
+    out.set(`${BASE}${u.pathname.replace(/\/$/, '')}`, (m[1].match(/<lastmod>([^<]+)<\/lastmod>/) || [])[1] || '');
+  }
+  return out;
+}
+
+// Page details. Plain download first; a real browser only when the page needs one.
+let browser = null;
+async function ensureBrowser() {
+  if (browser) return browser;
+  const load = () => require('playwright').chromium.launch();
+  try { browser = await load(); }
+  catch {
+    console.log('Installing the browser (only needed for pages that require it)…');
+    execSync('npx playwright install --with-deps chromium', { stdio: 'inherit' });
+    browser = await load();
+  }
+  return browser;
+}
+const IMG_RE = /https?:(?:\/\/|%2F%2F)[^"'\s)\\<>]+?\.(?:png|jpe?g|webp)/gi;
+function parseHtml(html) {
+  const meta = (p) => (html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${p}["'][^>]*content=["']([^"']*)`, 'i'))
+    || html.match(new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]*(?:property|name)=["']${p}["']`, 'i')) || [])[1] || '';
+  const decode = (t) => t.replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  const h1 = decode(((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+  const title = decode(meta('og:title') || ((html.match(/<title>([^<]*)/i) || [])[1] || ''));
+  return { title, h1, image: decode(meta('og:image')), description: decode(meta('og:description')), images: [...new Set(html.match(IMG_RE) || [])] };
+}
+async function pageDetails(url) {
+  try {
+    const html = await getText(url);
+    if (html) {
+      const info = parseHtml(html);
+      if ((info.h1 || info.title) && info.images.length) return { ...info, via: 'download' };
     }
-    await sleep(DELAY_MS);
-  }
-  // Prefer the image/name shown on listing cards when the page itself lacks them.
-  for (const [u, e] of found) {
-    const h = cardHints.get(u);
-    if (h && !e.name && h.name) e.name = h.name;
-  }
-  await context.close();
-  return { entries: [...found.values()], visited, errors };
+  } catch {}
+  const b = await ensureBrowser();
+  const ctx = await b.newContext({ userAgent: UA });
+  try {
+    const page = await ctx.newPage();
+    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await page.waitForTimeout(2000);
+    return { ...parseHtml(await page.content()), via: 'browser' };
+  } finally { await ctx.close(); }
 }
 
 // Telegram's API sometimes times out from GitHub's servers: retry a few times.
@@ -215,49 +223,128 @@ async function sendTelegram(items) {
   }
 }
 
+
+// One private message when something needs a human: site problems or new gaps.
+async function sendAdminSummary(report, prev) {
+  const token = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_ADMIN_CHAT_ID;
+  const was = (k) => new Set(((prev.gaps || {})[k]) || []);
+  const fresh = (k) => (report.gaps[k] || []).filter((x) => !was(k).has(x));
+  const lines = [];
+  if (report.problems.length) lines.push('⚠️ Site problems (kept yesterday\'s data):', ...report.problems.map((p) => `• ${p}`));
+  const nf = fresh('flavor_not_stated'); if (nf.length) lines.push('', '🔤 Flavor needs a name:', ...nf.slice(0, 10).map((x) => `• ${x}`));
+  const ni = fresh('no_image'); if (ni.length) lines.push('', '🖼 No image found:', ...ni.slice(0, 10).map((x) => `• ${x}`));
+  if (report.gaps.new_flavors.length) lines.push('', '🆕 New flavors on the site:', ...report.gaps.new_flavors.map((x) => `• ${x}`));
+  if (!lines.length) return;
+  while (lines[0] === '') lines.shift();
+  const text = `Red Bull tracker, ${report.date}\n\n${lines.join('\n')}`.slice(0, 3900);
+  console.log(text);
+  if (!token || !chat) return;
+  await tgFetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text }),
+  });
+}
+
 (async () => {
-  let countries = readJson(path.join(__dirname, 'countries.json'), []);
-  if (process.env.ONLY_LOCALES) {
-    const only = process.env.ONLY_LOCALES.split(',').map((s) => s.trim());
-    countries = countries.filter((c) => only.includes(c.locale));
-  }
+  const known = readJson(path.join(__dirname, 'countries.json'), []);
   const db = readJson(DATA_FILE, {});
   const hidden = new Set(readJson(HIDDEN_FILE, []));
+  const prevReport = readJson(REPORT_FILE, {});
   const isBaseline = Object.keys(db).length === 0;
-  const disallows = await loadDisallows();
-  const browser = process.env.REPROCESS_ONLY ? null : await chromium.launch();
-  const report = { date: today, base: BASE, baseline: isBaseline, locales: {} };
+  const flavorsBefore = new Set(Object.values(db).map((e) => e.flavor).filter(Boolean));
+  const report = { date: today, base: BASE, baseline: isBaseline, locales: {}, problems: [] };
   const newItems = [];
 
-  for (const c of process.env.REPROCESS_ONLY ? [] : countries) {
-    console.log(`→ ${c.locale} (${c.country})`);
-    const r = await crawlLocale(browser, c, disallows);
-    report.locales[c.locale] = { visited: r.visited, found: r.entries.length, errors: r.errors.slice(0, 10) };
-    for (const e of r.entries) {
-      const prev = db[e.url];
-      if (!prev) {
-        db[e.url] = { ...e, first_seen: today, last_seen: today };
-        if (!hidden.has(e.url)) newItems.push(db[e.url]);
-      } else {
-        db[e.url] = { ...prev, ...e, first_seen: prev.first_seen, last_seen: today };
-      }
+  let countries = [];
+  if (!process.env.REPROCESS_ONLY) {
+    countries = await discoverLocales(known);
+    if (process.env.ONLY_LOCALES) {
+      const only = process.env.ONLY_LOCALES.split(',').map((x) => x.trim());
+      countries = countries.filter((c) => only.includes(c.locale));
     }
-    console.log(`  visited ${r.visited}, found ${r.entries.length}, errors ${r.errors.length}`);
+  }
+  const disallows = countries.length ? await loadDisallows() : [];
+  let fetchedTotal = 0;
+
+  for (const c of countries) {
+    const mine = Object.values(db).filter((e) => e.locale === c.locale);
+    const activeBefore = mine.filter((e) => e.listed !== false).length;
+    const newCountry = mine.length === 0;
+    let products;
+    try { products = await sitemapProducts(c.locale, disallows); }
+    catch (e) { products = undefined; }
+
+    // Safety: no sitemap, or far fewer cans than yesterday, is a site problem, not mass discontinuation.
+    const tooFew = products && activeBefore > 0 && (products.size === 0 || (activeBefore >= 4 && products.size < Math.floor(activeBefore * MIN_SHARE)));
+    if (!products || tooFew) {
+      const why = products === undefined ? 'sitemap could not be downloaded'
+        : products === null ? 'no product sitemap'
+        : `only ${products.size} cans listed, was ${activeBefore}`;
+      if (activeBefore > 0 || products === undefined) report.problems.push(`${c.country} (${c.locale}): ${why}; kept yesterday's data`);
+      for (const e of mine) if (e.listed !== false) e.last_seen = today; // carry forward
+      report.locales[c.locale] = { skipped: why };
+      console.log(`× ${c.locale} (${c.country}): ${why}`);
+      continue;
+    }
+
+    let fetched = 0; const errors = [];
+    for (const [url, lastmod] of products) {
+      const prev = db[url];
+      const needs = !prev || !prev.name
+        || (lastmod && prev.lastmod && lastmod !== prev.lastmod)
+        || (!prev.image && daysAgo(prev.checked || '2000-01-01') >= IMAGE_RETRY_DAYS);
+      let e = prev ? { ...prev } : { url, locale: c.locale, country: c.country, slug: url.split('/').pop(), first_seen: today };
+      if (needs) {
+        try {
+          const info = await pageDetails(url);
+          Object.assign(e, {
+            name: cleanName(info.h1 || info.title) || e.name,
+            image: pickImage(e.slug, info.image, info.images) || e.image || '',
+            description: info.description || e.description,
+            checked: today,
+          });
+          fetched++;
+        } catch (err) { errors.push(`${e.slug}: ${err.message.split('\n')[0]}`); if (!prev) continue; }
+        await sleep(DELAY_MS);
+      }
+      Object.assign(e, { lastmod: lastmod || e.lastmod || '', last_seen: today, listed: true, country: c.country });
+      if (!prev) {
+        if (isBaseline || newCountry) e.baseline = true;
+        else if (!hidden.has(url)) newItems.push(e);
+      }
+      db[url] = e;
+    }
+    // Cans missing from today's sitemap: gone only after the grace period.
+    for (const e of mine) if (!products.has(e.url)) e.listed = daysAgo(e.last_seen) <= GRACE_DAYS;
+    fetchedTotal += fetched;
+    report.locales[c.locale] = { country: c.country, products: products.size, opened: fetched, errors: errors.slice(0, 5) };
+    console.log(`✓ ${c.locale} (${c.country}): ${products.size} cans, opened ${fetched}${errors.length ? `, ${errors.length} errors` : ''}`);
   }
   if (browser) await browser.close();
 
-  // Clean up older entries too: drop listing pages, re-clean names.
+  // Clean every entry: drop listing pages, re-clean names, attach flavor.
   for (const [u, e] of Object.entries(db)) {
     if (isListingPage(e.slug)) { delete db[u]; continue; }
     e.name = cleanName(e.name); e.name_en = englishFromSlug(e.slug);
     Object.assign(e, classify(e), { edition: editionName(e.slug) });
+    if (e.listed === undefined) e.listed = true;
   }
 
+  // Gaps worth a human look.
+  const all = Object.values(db).filter((e) => !hidden.has(e.url));
+  report.gaps = {
+    flavor_not_stated: all.filter((e) => /not stated/.test(e.flavor)).map((e) => `${e.country}: ${e.name}`),
+    no_image: all.filter((e) => e.listed && !e.image).map((e) => `${e.country}: ${e.name}`),
+    new_flavors: [...new Set(all.map((e) => e.flavor))].filter((f) => flavorsBefore.size && !flavorsBefore.has(f)),
+  };
+  report.opened_pages = fetchedTotal;
   report.new = newItems.map((e) => e.url);
+
   writeJson(DATA_FILE, db);
   if (!process.env.REPROCESS_ONLY) writeJson(REPORT_FILE, report);
-  writeJson(SITE_FILE, Object.values(db).filter((e) => !hidden.has(e.url)));
+  writeJson(SITE_FILE, all);
 
-  console.log(`New editions: ${newItems.length}${isBaseline ? ' (baseline run, no alerts sent)' : ''}`);
-  if (!isBaseline) await sendTelegram(newItems);
+  console.log(`Opened ${fetchedTotal} pages. New editions: ${newItems.length}. Problems: ${report.problems.length}.`);
+  if (process.env.REPROCESS_ONLY) return;
+  await sendTelegram(newItems);
+  await sendAdminSummary(report, prevReport);
 })().catch((e) => { console.error(e); process.exit(1); });

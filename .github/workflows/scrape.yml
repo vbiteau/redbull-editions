@@ -27,14 +27,23 @@ jobs:
         with:
           node-version: 20
       - run: npm install --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium
+      # The browser is only needed for pages a plain download can't read; the
+      # scraper installs it on demand, and this cache makes that quick.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package.json') }}
       - name: Scrape
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
           ONLY_LOCALES: ${{ github.event.inputs.only_locales }}
           NODE_OPTIONS: --dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=2000
         run: node scraper/scrape.js
+      - name: Run summary
+        if: always()
+        run: node scraper/summary.js >> "$GITHUB_STEP_SUMMARY"
       - name: Commit results
         run: |
           git config user.name "editions-bot"

@@ -83,13 +83,17 @@
   const ascii = (s) => /^[\x00-\x7F]*$/.test(s || '');
 
   // Scraped editions (on Red Bull's sites) and the hand-made archive share one card format.
+  // "listed" comes from the scraper, which waits a few days before calling a can gone.
+  const isGone = (e, latest) => e.listed === false || (e.listed === undefined && e.last_seen < latest);
+  // Cans found when a country was first added are its starting catalog, not new releases.
+  const isNewCan = (e) => !e.baseline && isNew(e.first_seen);
   function fromScraped(e, latest) {
-    const gone = e.last_seen < latest;
+    const gone = isGone(e, latest);
     return {
       group: gone ? 'past' : 'now', title: e.name, sub: ascii(e.name) ? '' : e.name_en, image: e.image,
       countries: [e.country], link: e.url, date: e.first_seen,
       meta: gone ? `📍 ${e.country} · listed ${e.first_seen} – ${e.last_seen}` : `📍 ${e.country} · since ${e.first_seen}`,
-      badge: gone ? ['No longer listed', 'gone'] : isNew(e.first_seen) ? ['NEW', ''] : null,
+      badge: gone ? ['No longer listed', 'gone'] : isNewCan(e) ? ['NEW', ''] : null,
       text: `${e.name} ${e.name_en || ''} ${e.slug} ${e.country}`,
     };
   }
@@ -117,9 +121,9 @@
       const eds = {};
       list.forEach((e) => { const k = e.edition || 'Core range'; eds[k] = (eds[k] || 0) + 1; });
       return {
-        flavor, list, image: pick?.image || '', live: list.some((e) => e.last_seen >= latest),
+        flavor, list, image: pick?.image || '', live: list.some((e) => !isGone(e, latest)),
         editions: Object.entries(eds).sort((a, b) => b[1] - a[1]),
-        newest: list.reduce((m, e) => (e.first_seen > m ? e.first_seen : m), ''),
+        newest: list.filter((e) => !e.baseline).reduce((m, e) => (e.first_seen > m ? e.first_seen : m), ''),
         text: `${flavor} ${list.map((e) => `${e.name} ${e.country} ${e.edition}`).join(' ')}`,
       };
     });

@@ -1,43 +1,162 @@
 [
-  { "locale": "us-en", "country": "United States" },
-  { "locale": "ca-en", "country": "Canada" },
-  { "locale": "mx-es", "country": "Mexico" },
-  { "locale": "br-pt", "country": "Brazil" },
-  { "locale": "ar-es", "country": "Argentina" },
-  { "locale": "cl-es", "country": "Chile" },
-  { "locale": "co-es", "country": "Colombia" },
-  { "locale": "gb-en", "country": "United Kingdom" },
-  { "locale": "ie-en", "country": "Ireland" },
-  { "locale": "de-de", "country": "Germany" },
-  { "locale": "at-de", "country": "Austria" },
-  { "locale": "ch-de", "country": "Switzerland" },
-  { "locale": "fr-fr", "country": "France" },
-  { "locale": "be-nl", "country": "Belgium" },
-  { "locale": "nl-nl", "country": "Netherlands" },
-  { "locale": "it-it", "country": "Italy" },
-  { "locale": "es-es", "country": "Spain" },
-  { "locale": "pt-pt", "country": "Portugal" },
-  { "locale": "pl-pl", "country": "Poland" },
-  { "locale": "cz-cs", "country": "Czech Republic" },
-  { "locale": "sk-sk", "country": "Slovakia" },
-  { "locale": "hu-hu", "country": "Hungary" },
-  { "locale": "ro-ro", "country": "Romania" },
-  { "locale": "gr-el", "country": "Greece" },
-  { "locale": "tr-tr", "country": "Turkey" },
-  { "locale": "se-sv", "country": "Sweden" },
-  { "locale": "no-no", "country": "Norway" },
-  { "locale": "dk-da", "country": "Denmark" },
-  { "locale": "fi-fi", "country": "Finland" },
-  { "locale": "ae-en", "country": "United Arab Emirates" },
-  { "locale": "za-en", "country": "South Africa" },
-  { "locale": "in-en", "country": "India" },
-  { "locale": "jp-ja", "country": "Japan" },
-  { "locale": "kr-ko", "country": "South Korea" },
-  { "locale": "tw-zh", "country": "Taiwan" },
-  { "locale": "th-th", "country": "Thailand" },
-  { "locale": "my-en", "country": "Malaysia" },
-  { "locale": "sg-en", "country": "Singapore" },
-  { "locale": "ph-en", "country": "Philippines" },
-  { "locale": "au-en", "country": "Australia" },
-  { "locale": "nz-en", "country": "New Zealand" }
+  {
+    "locale": "us-en",
+    "country": "United States"
+  },
+  {
+    "locale": "ca-en",
+    "country": "Canada"
+  },
+  {
+    "locale": "mx-es",
+    "country": "Mexico"
+  },
+  {
+    "locale": "br-pt",
+    "country": "Brazil"
+  },
+  {
+    "locale": "ar-es",
+    "country": "Argentina"
+  },
+  {
+    "locale": "cl-es",
+    "country": "Chile"
+  },
+  {
+    "locale": "co-es",
+    "country": "Colombia"
+  },
+  {
+    "locale": "gb-en",
+    "country": "United Kingdom"
+  },
+  {
+    "locale": "ie-en",
+    "country": "Ireland"
+  },
+  {
+    "locale": "de-de",
+    "country": "Germany"
+  },
+  {
+    "locale": "at-de",
+    "country": "Austria"
+  },
+  {
+    "locale": "ch-de",
+    "country": "Switzerland"
+  },
+  {
+    "locale": "fr-fr",
+    "country": "France"
+  },
+  {
+    "locale": "be-nl",
+    "country": "Belgium"
+  },
+  {
+    "locale": "nl-nl",
+    "country": "Netherlands"
+  },
+  {
+    "locale": "it-it",
+    "country": "Italy"
+  },
+  {
+    "locale": "es-es",
+    "country": "Spain"
+  },
+  {
+    "locale": "pt-pt",
+    "country": "Portugal"
+  },
+  {
+    "locale": "pl-pl",
+    "country": "Poland"
+  },
+  {
+    "locale": "cz-cs",
+    "country": "Czech Republic"
+  },
+  {
+    "locale": "sk-sk",
+    "country": "Slovakia"
+  },
+  {
+    "locale": "hu-hu",
+    "country": "Hungary"
+  },
+  {
+    "locale": "ro-ro",
+    "country": "Romania"
+  },
+  {
+    "locale": "gr-el",
+    "country": "Greece"
+  },
+  {
+    "locale": "tr-tr",
+    "country": "Turkey"
+  },
+  {
+    "locale": "se-sv",
+    "country": "Sweden"
+  },
+  {
+    "locale": "no-no",
+    "country": "Norway"
+  },
+  {
+    "locale": "dk-da",
+    "country": "Denmark"
+  },
+  {
+    "locale": "fi-fi",
+    "country": "Finland"
+  },
+  {
+    "locale": "ae-en",
+    "country": "United Arab Emirates"
+  },
+  {
+    "locale": "za-en",
+    "country": "South Africa"
+  },
+  {
+    "locale": "in-en",
+    "country": "India"
+  },
+  {
+    "locale": "jp-ja",
+    "country": "Japan"
+  },
+  {
+    "locale": "kr-ko",
+    "country": "South Korea"
+  },
+  {
+    "locale": "tw-zh",
+    "country": "Taiwan"
+  },
+  {
+    "locale": "my-en",
+    "country": "Malaysia"
+  },
+  {
+    "locale": "sg-en",
+    "country": "Singapore"
+  },
+  {
+    "locale": "ph-en",
+    "country": "Philippines"
+  },
+  {
+    "locale": "au-en",
+    "country": "Australia"
+  },
+  {
+    "locale": "nz-en",
+    "country": "New Zealand"
+  }
 ]
