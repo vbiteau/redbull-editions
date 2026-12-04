@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-04",
+  "base": "https://www.redbull.com",
+  "baseline": true,
+  "locales": {
+    "us-en": {
+      "visited": 22,
+      "found": 21,
+      "errors": []
+    },
+    "jp-ja": {
+      "visited": 10,
+      "found": 9,
+      "errors": []
+    }
+  },
+  "new": [
+    "https://www.redbull.com/us-en/energydrink/products/red-bull-winter-edition",
+    "https://www.redbull.com/us-en/energydrink/products/red-bull-apple-edition",
+    "https://www.redbull.com/us-en/energydrink/products/red-bull-iced-edition",
+    "https://www.redbull.com/us-en/energydrink/products/red-bull-peach-edition",
+    "https://www.redbull.com/us-en/energydrink/products/red-bull-pink-edition",
+    "https://www.redbull.com/us-en/energydrink/products/red-bull-amber-edition",
+    "https://www.redbull.com/us-en/energydrink/products/red-bull-sea-blue-edition",
+    "https://www.redbull.com/us-en/energydrink/products/red-bull-coconut-edition",
+    "https://www.redbull.com/us-en/energydrink/products/red-bull-yellow-edition",
+    "https://www.redbull.com/us-en/energydrink/products/red-bull-red-edition",
+    "https://www.redbull.com/us-en/energydrink/products/red-bull-energy-drink",
+    "https://www.redbull.com/us-en/energydrink/products/red-bull-zero",
+    "https://www.redbull.com/us-en/energydrink/products/red-bull-sugarfree",
+    "https://www.redbull.com/us-en/energydrink/products/red-bull-winter-edition-sugarfree",
+    "https://www.redbull.com/us-en/energydrink/products/red-bull-summer-edition-sugarfree",
+    "https://www.redbull.com/us-en/energydrink/products/red-bull-iced-edition-sugarfree",
+    "https://www.redbull.com/us-en/energydrink/products/red-bull-peach-edition-sugarfree",
+    "https://www.redbull.com/us-en/energydrink/products/red-bull-pink-edition-sugarfree",
+    "https://www.redbull.com/us-en/energydrink/products/red-bull-sea-blue-edition-sugarfree",
+    "https://www.redbull.com/us-en/energydrink/products/red-bull-sugar-free-energy-drinks",
+    "https://www.redbull.com/us-en/energydrink/products/red-bull-editions-energy-drinks",
+    "https://www.redbull.com/jp-ja/energydrink/products/red-bull-apple-edition",
+    "https://www.redbull.com/jp-ja/energydrink/products/red-bull-sudachi-edition",
+    "https://www.redbull.com/jp-ja/energydrink/products/red-bull-cherry-edition",
+    "https://www.redbull.com/jp-ja/energydrink/products/red-bull-muscat-edition",
+    "https://www.redbull.com/jp-ja/energydrink/products/red-bull-grape-edition",
+    "https://www.redbull.com/jp-ja/energydrink/products/red-bull-energy-drink",
+    "https://www.redbull.com/jp-ja/energydrink/products/red-bull-sugarfree",
+    "https://www.redbull.com/jp-ja/energydrink/products/red-bull-editions-energy-drinks",
+    "https://www.redbull.com/jp-ja/energydrink/products/red-bull-energy-drink-resealable-bottle"
+  ]
+}
