@@ -1,66 +1,1007 @@
 [
-  {"id": "summer-2015", "name": "Red Bull Summer Edition 2015", "flavor": "Tropical", "type": "seasonal", "years": "2015", "countries": ["United States", "most markets"], "confidence": "fan wiki", "notes": "Became the Yellow Edition (until 2026 in the US).", "sources": ["https://red-bull.fandom.com/wiki/Summer_Editions"]},
-  {"id": "summer-2016", "name": "Red Bull Summer Edition 2016", "flavor": "Kiwi Apple", "type": "seasonal", "years": "2016", "countries": ["United States", "most markets"], "confidence": "fan wiki", "notes": "Became the Green Edition until 2021.", "sources": ["https://red-bull.fandom.com/wiki/Summer_Editions"]},
-  {"id": "summer-2017", "name": "Red Bull Summer Edition 2017", "flavor": "Grapefruit Twist", "type": "seasonal", "years": "2017", "countries": ["United States", "most markets"], "confidence": "fan wiki", "notes": "Not made permanent.", "sources": ["https://red-bull.fandom.com/wiki/Summer_Editions"]},
-  {"id": "summer-2018", "name": "Red Bull Summer Edition 2018", "flavor": "Coconut Berry", "type": "seasonal", "years": "2018", "countries": ["United States", "most markets"], "confidence": "fan wiki", "notes": "Became the Coconut (White) Edition.", "sources": ["https://red-bull.fandom.com/wiki/Summer_Editions"]},
-  {"id": "summer-2019", "name": "Red Bull Summer Edition 2019", "flavor": "Beach Breeze", "type": "seasonal", "years": "2019", "countries": ["United States", "most markets"], "confidence": "fan wiki", "notes": "Lychee flavor. Not made permanent.", "sources": ["https://red-bull.fandom.com/wiki/Summer_Editions"]},
-  {"id": "summer-2020", "name": "Red Bull Summer Edition 2020", "flavor": "Watermelon", "type": "seasonal", "years": "2020", "countries": ["United States", "most markets"], "confidence": "fan wiki", "notes": "Became the Red Edition, replacing Cranberry.", "sources": ["https://red-bull.fandom.com/wiki/Summer_Editions"]},
-  {"id": "summer-2021", "name": "Red Bull Summer Edition 2021", "flavor": "Dragon Fruit", "type": "seasonal", "years": "2021", "countries": ["United States", "most markets"], "confidence": "fan wiki", "notes": "Became the Green Edition (Cactus Fruit in the UK).", "sources": ["https://red-bull.fandom.com/wiki/Summer_Editions"]},
-  {"id": "summer-2022", "name": "Red Bull Summer Edition 2022", "flavor": "Strawberry Apricot", "type": "seasonal", "years": "2022", "countries": ["United States", "most markets"], "confidence": "fan wiki", "notes": "Became the Amber Edition.", "sources": ["https://red-bull.fandom.com/wiki/Summer_Editions"]},
-  {"id": "summer-2023", "name": "Red Bull Summer Edition 2023", "flavor": "Juneberry", "type": "seasonal", "years": "2023", "countries": ["United States", "most markets"], "confidence": "fan wiki", "notes": "Became the Sea Blue Edition in 2024 (Blue Edition in the UK).", "sources": ["https://red-bull.fandom.com/wiki/Summer_Editions"]},
-  {"id": "summer-2024", "name": "Red Bull Summer Edition 2024", "flavor": "Curuba Elderflower", "type": "seasonal", "years": "2024", "countries": ["United States", "most markets"], "confidence": "fan wiki", "notes": "Became the Green Edition; discontinued in some regions in 2026.", "sources": ["https://red-bull.fandom.com/wiki/Summer_Editions"]},
-  {"id": "summer-2025", "name": "Red Bull Summer Edition 2025", "flavor": "White Peach", "type": "seasonal", "years": "2025", "countries": ["United States", "most markets"], "confidence": "fan wiki", "notes": "Became the Peach Edition, replacing Peach Nectarine.", "sources": ["https://red-bull.fandom.com/wiki/Summer_Editions"]},
-  {"id": "summer-2026", "name": "Red Bull Summer Edition 2026", "flavor": "Sudachi Lime", "type": "seasonal", "years": "2026", "countries": ["United States", "most markets"], "confidence": "fan wiki", "notes": "Became the Yellow Edition, replacing Tropical.", "sources": ["https://red-bull.fandom.com/wiki/Summer_Editions"]},
-  {"id": "winter-2016", "name": "Red Bull Winter Edition 2016–2018", "flavor": "Plum Twist", "type": "seasonal", "years": "2016–2018", "countries": ["United States", "most markets"], "confidence": "fan wiki", "notes": "First Winter Edition; ran three years, replaced by Holiday Spice.", "sources": ["https://red-bull.fandom.com/wiki/Winter_Editions"]},
-  {"id": "winter-2019", "name": "Red Bull Winter Edition 2019", "flavor": "Holiday Spice", "type": "seasonal", "years": "2019", "countries": ["United States", "most markets"], "confidence": "fan wiki", "notes": "Cherry and cinnamon. Not made permanent.", "sources": ["https://red-bull.fandom.com/wiki/Winter_Editions"]},
-  {"id": "winter-2020", "name": "Red Bull Winter Edition 2020", "flavor": "Arctic Berry", "type": "seasonal", "years": "2020", "countries": ["United States", "most markets"], "confidence": "fan wiki", "notes": "Became the Glacier Edition in Europe; back as the 2026 Festive Edition.", "sources": ["https://red-bull.fandom.com/wiki/Winter_Editions"]},
-  {"id": "winter-2021", "name": "Red Bull Winter Edition 2021", "flavor": "Pomegranate", "type": "seasonal", "years": "2021", "countries": ["United States", "most markets"], "confidence": "fan wiki", "notes": "Became the Ruby Edition until about 2023; back as the 2025 Festive Edition.", "sources": ["https://red-bull.fandom.com/wiki/Winter_Editions"]},
-  {"id": "winter-2022", "name": "Red Bull Winter Edition 2022", "flavor": "Fig Apple", "type": "seasonal", "years": "2022", "countries": ["United States", "most markets"], "confidence": "fan wiki", "notes": "Became the Jade Edition.", "sources": ["https://red-bull.fandom.com/wiki/Winter_Editions"]},
-  {"id": "winter-2023", "name": "Red Bull Winter Edition 2023", "flavor": "Pear Cinnamon", "type": "seasonal", "years": "2023", "countries": ["United States", "most markets"], "confidence": "fan wiki", "notes": "Became the Ruby Edition in the UK.", "sources": ["https://red-bull.fandom.com/wiki/Winter_Editions"]},
-  {"id": "winter-2024", "name": "Red Bull Winter Edition 2024", "flavor": "Iced Vanilla Berry", "type": "seasonal", "years": "2024", "countries": ["United States", "most markets"], "confidence": "fan wiki", "notes": "Became the Ice Edition.", "sources": ["https://red-bull.fandom.com/wiki/Winter_Editions"]},
-  {"id": "winter-2025", "name": "Red Bull Winter Edition 2025", "flavor": "Fuji Apple Ginger", "type": "seasonal", "years": "2025", "countries": ["United States", "most markets"], "confidence": "fan wiki", "notes": "Became the Apple Edition.", "sources": ["https://red-bull.fandom.com/wiki/Winter_Editions"]},
-  {"id": "winter-2026", "name": "Red Bull Winter Edition 2026", "flavor": "Pistachio & Berries", "type": "seasonal", "years": "2026", "countries": ["United States", "most markets"], "confidence": "fan wiki", "notes": "Current Winter Edition in the US and most markets.", "sources": ["https://red-bull.fandom.com/wiki/Winter_Editions"]},
-  {"id": "spring-2024", "name": "Red Bull Spring Edition 2024", "flavor": "Wild Berry", "type": "seasonal", "years": "2024", "countries": ["United States", "most markets"], "confidence": "fan wiki", "notes": "Became the Pink Edition.", "sources": ["https://red-bull.fandom.com/wiki/Spring_Editions"]},
-  {"id": "spring-2025", "name": "Red Bull Spring Edition 2025", "flavor": "Grapefruit & Blossom", "type": "seasonal", "years": "2025", "countries": ["United States"], "confidence": "confirmed by Red Bull", "notes": "First-ever US Spring Edition, nationwide from March 3, 2025, while supplies last. Became the Lilac Edition.", "sources": ["https://www.redbull.com/us-en/red-bull-spring-edition-grapefruit-blossom", "https://red-bull.fandom.com/wiki/Spring_Editions"], "date": "2025-03-03"},
-  {"id": "spring-2026", "name": "Red Bull Spring Edition 2026", "flavor": "Cherry Sakura (regular & sugarfree)", "type": "seasonal", "years": "2026", "countries": ["United States"], "confidence": "confirmed by Red Bull", "notes": "US nationwide from February 23, 2026, while supplies last. Later the permanent Cherry Edition in many countries.", "sources": ["https://www.redbull.com/us-en/red-bull-spring-edition-grapefruit-blossom", "https://red-bull.fandom.com/wiki/Cherry_Edition"], "date": "2026-02-23"},
-  {"id": "red-cranberry", "name": "Red Bull Red Edition", "flavor": "Cranberry", "type": "discontinued", "years": "2013–2020", "countries": ["United States"], "confidence": "fan wiki", "notes": "One of the three original Editions; replaced by Watermelon.", "sources": ["https://red-bull.fandom.com/wiki/Red_Edition"]},
-  {"id": "blue-blueberry", "name": "Red Bull Blue Edition", "flavor": "Blueberry", "type": "discontinued", "years": "2013–early 2026", "countries": ["United States"], "confidence": "fan wiki", "notes": "One of the three original Editions; discontinued in early 2026.", "sources": ["https://red-bull.fandom.com/wiki/Blue_Edition"]},
-  {"id": "silver-lime", "name": "Red Bull Silver Edition", "flavor": "Lime", "type": "discontinued", "years": "2013–2016", "countries": ["United States"], "confidence": "fan wiki", "notes": "One of the three original Editions; discontinued by March 2016.", "sources": ["https://red-bull.fandom.com/wiki/Silver_Edition"]},
-  {"id": "orange-tangerine", "name": "Red Bull Orange Edition", "flavor": "Tangerine", "type": "discontinued", "years": "2016–2020", "countries": ["United States"], "confidence": "fan wiki", "notes": "The Orange Edition was discontinued in 2020.", "sources": ["https://red-bull.fandom.com/wiki/Orange_Edition"]},
-  {"id": "green-kiwi-apple", "name": "Red Bull Green Edition", "flavor": "Kiwi Apple", "type": "discontinued", "years": "2016–2021", "countries": ["United States"], "confidence": "fan wiki", "notes": "Replaced by Dragon Fruit.", "sources": ["https://red-bull.fandom.com/wiki/Green_Edition"]},
-  {"id": "green-dragon-fruit", "name": "Red Bull Green Edition", "flavor": "Dragon Fruit", "type": "discontinued", "years": "2021–2025", "countries": ["United States"], "confidence": "fan wiki", "notes": "Replaced by Curuba Elderflower in September 2024.", "sources": ["https://red-bull.fandom.com/wiki/Green_Edition"]},
-  {"id": "green-curuba", "name": "Red Bull Green Edition", "flavor": "Curuba Elderflower", "type": "discontinued", "years": "2024–2026", "countries": ["United States"], "confidence": "fan wiki", "notes": "Discontinued in some regions in 2026.", "sources": ["https://red-bull.fandom.com/wiki/Green_Edition"]},
-  {"id": "peach-nectarine", "name": "Red Bull Peach Edition", "flavor": "Peach Nectarine", "type": "discontinued", "years": "2019–2025", "countries": ["United States"], "confidence": "fan wiki", "notes": "Replaced by White Peach.", "sources": ["https://red-bull.fandom.com/wiki/Peach_Edition"]},
-  {"id": "yellow-tropical-us", "name": "Red Bull Yellow Edition", "flavor": "Tropical", "type": "discontinued", "years": "2015–2026", "countries": ["United States"], "confidence": "fan wiki", "notes": "Replaced by Sudachi Lime in the US; Tropical is still sold in many countries.", "sources": ["https://red-bull.fandom.com/wiki/Yellow_Edition"]},
-  {"id": "ruby-pomegranate", "name": "Red Bull Ruby Edition", "flavor": "Pomegranate", "type": "discontinued", "years": "2021–~2023", "countries": ["United States"], "confidence": "fan wiki", "notes": "Back for a limited time as the 2025 Festive Edition in the Advent Calendar.", "sources": ["https://red-bull.fandom.com/wiki/Ruby_Edition"]},
-  {"id": "wild-cherry-sf", "name": "Red Bull Sugarfree Wild Cherry", "flavor": "Wild Cherry", "type": "discontinued", "years": "2015–?", "countries": ["United States"], "confidence": "sources disagree", "notes": "A sugarfree-only flavor. The wiki gives both 2016 and 2025 as end years.", "sources": ["https://red-bull.fandom.com/wiki/Cherry_Edition"]},
-  {"id": "us-red-sf-watermelon", "name": "Red Bull Red Edition Sugarfree", "flavor": "Watermelon", "type": "discontinued", "years": "2024–2026", "countries": ["United States"], "confidence": "confirmed", "notes": "Sugarfree version launched July 2024; reported as being discontinued in 2026.", "sources": ["https://sporked.com/article/4-discontinued-red-bull-flavors-2026/"]},
-  {"id": "us-amber-sf", "name": "Red Bull Amber Edition Sugarfree", "flavor": "Strawberry Apricot", "type": "discontinued", "years": "2024–2026", "countries": ["United States"], "confidence": "confirmed", "notes": "Sugarfree version launched July 2024; reported as being discontinued in 2026.", "sources": ["https://sporked.com/article/4-discontinued-red-bull-flavors-2026/"]},
-  {"id": "us-cola", "name": "Red Bull Cola", "flavor": "Cola", "type": "discontinued", "years": "?–2011 (US)", "countries": ["United States"], "confidence": "confirmed", "notes": "US distribution ended in 2011; continued for a time in Austria and Germany.", "sources": ["https://www.historyoasis.com/post/discontinued-red-bull-flavors"]},
-  {"id": "us-total-zero", "name": "Red Bull Total Zero", "flavor": "-", "type": "discontinued", "years": "2012", "countries": ["United States"], "confidence": "single source", "notes": "", "sources": ["https://visualfoodie.com/the-timeline-of-every-new-red-bull-flavor/"]},
-  {"id": "jp-sakura-2016", "name": "Red Bull Spring Edition (Japan)", "flavor": "Sakura", "type": "seasonal", "years": "2016", "countries": ["Japan"], "confidence": "fan wiki", "notes": "Japan’s first Spring Edition. Not made permanent.", "sources": ["https://red-bull.fandom.com/wiki/Spring_Editions"]},
-  {"id": "jp-sunny-beam-2020", "name": "Red Bull Summer Edition (Japan)", "flavor": "Sunny Beam", "type": "seasonal", "years": "2020", "countries": ["Japan"], "confidence": "fan wiki", "notes": "Pear and passion fruit.", "sources": ["https://red-bull.fandom.com/wiki/Summer_Editions"]},
-  {"id": "jp-refreshing-splash", "name": "Red Bull Green Edition (Japan)", "flavor": "Refreshing Splash", "type": "discontinued", "years": "2021–2022", "countries": ["Japan"], "confidence": "fan wiki", "notes": "Lime flavor, limited edition.", "sources": ["https://red-bull.fandom.com/wiki/Green_Edition"]},
-  {"id": "jp-ocean-blast", "name": "Red Bull Blue Edition (Japan)", "flavor": "Ocean Blast", "type": "discontinued", "years": "2022–2024", "countries": ["Japan"], "confidence": "fan wiki", "notes": "Lychee flavor, limited edition.", "sources": ["https://red-bull.fandom.com/wiki/Blue_Edition"]},
-  {"id": "jp-sunrise-spark", "name": "Red Bull Orange Edition (Japan)", "flavor": "Sunrise Spark", "type": "discontinued", "years": "2022–2023", "countries": ["Japan"], "confidence": "fan wiki", "notes": "Iyokan citrus flavor.", "sources": ["https://red-bull.fandom.com/wiki/Orange_Edition"]},
-  {"id": "jp-vivid-flash", "name": "Red Bull Ruby Edition (Japan)", "flavor": "Vivid Flash", "type": "discontinued", "years": "2022–2023", "countries": ["Japan"], "confidence": "fan wiki", "notes": "Mangosteen flavor.", "sources": ["https://red-bull.fandom.com/wiki/Ruby_Edition"]},
-  {"id": "jp-mango-pineapple", "name": "Red Bull Summer Edition (Japan)", "flavor": "Mango Pineapple", "type": "seasonal", "years": "2023", "countries": ["Japan"], "confidence": "fan wiki", "notes": "Limited edition.", "sources": ["https://red-bull.fandom.com/wiki/Summer_Editions"]},
-  {"id": "jp-citrus-mandarin", "name": "Red Bull Winter Edition (Japan)", "flavor": "Citrus Mandarin", "type": "seasonal", "years": "2023/2024", "countries": ["Japan"], "confidence": "sources disagree", "notes": "The wiki gives both 2023 and 2024.", "sources": ["https://red-bull.fandom.com/wiki/Winter_Editions"]},
-  {"id": "jp-pink-grapefruit", "name": "Red Bull Spring Edition (Japan)", "flavor": "Pink Grapefruit", "type": "seasonal", "years": "2024", "countries": ["Japan"], "confidence": "fan wiki", "notes": "Limited edition.", "sources": ["https://red-bull.fandom.com/wiki/Spring_Editions"]},
-  {"id": "jp-lime-2024", "name": "Red Bull Summer Edition (Japan)", "flavor": "Lime", "type": "seasonal", "years": "2024", "countries": ["Japan"], "confidence": "fan wiki", "notes": "Limited edition.", "sources": ["https://red-bull.fandom.com/wiki/Summer_Editions"]},
-  {"id": "jp-strawberry-2025", "name": "Red Bull Spring Edition (Japan)", "flavor": "Strawberry", "type": "seasonal", "years": "2025", "countries": ["Japan"], "confidence": "fan wiki", "notes": "Limited edition.", "sources": ["https://red-bull.fandom.com/wiki/Spring_Editions"]},
-  {"id": "jp-groovy-fizz", "name": "Red Bull Red Edition (Japan)", "flavor": "Groovy Fizz", "type": "discontinued", "years": "?", "countries": ["Japan"], "confidence": "fan wiki", "notes": "Similar flavor profile to Strawberry Apricot.", "sources": ["https://red-bull.fandom.com/wiki/Japanese_Editions"]},
-  {"id": "jp-wild-passion", "name": "Red Bull Red Edition (Japan)", "flavor": "Wild Passion", "type": "discontinued", "years": "?", "countries": ["Japan"], "confidence": "fan wiki", "notes": "", "sources": ["https://red-bull.fandom.com/wiki/Japanese_Editions"]},
-  {"id": "jp-fresh-breeze", "name": "Red Bull White Edition (Japan)", "flavor": "Fresh Breeze", "type": "discontinued", "years": "?", "countries": ["Japan"], "confidence": "fan wiki", "notes": "", "sources": ["https://red-bull.fandom.com/wiki/Japanese_Editions"]},
-  {"id": "br-maracuja-melao", "name": "Red Bull Summer Edition (Brazil)", "flavor": "Passion Fruit & Melon", "type": "seasonal", "years": "2024", "countries": ["Brazil"], "confidence": "fan wiki", "notes": "Permanent as the Melão Edition from 2025.", "sources": ["https://red-bull.fandom.com/wiki/Melão_Edition"]},
-  {"id": "festive-2025", "name": "Red Bull Festive Edition 2025", "flavor": "Pomegranate", "type": "seasonal", "years": "2025", "countries": ["?"], "confidence": "fan wiki", "notes": "Limited release in the Red Bull Advent Calendar.", "sources": ["https://red-bull.fandom.com/wiki/Ruby_Edition"]},
-  {"id": "festive-2026", "name": "Red Bull Festive Edition 2026", "flavor": "Arctic Berry", "type": "seasonal", "years": "2026", "countries": ["?"], "confidence": "fan wiki", "notes": "Limited release in the Red Bull Advent Calendar.", "sources": ["https://red-bull.fandom.com/wiki/Glacier_Edition"]},
-  {"id": "promo-gorillaz-2017", "name": "Red Bull × Gorillaz", "flavor": "Original & Sugarfree", "type": "promotional", "years": "2017", "countries": ["United Kingdom", "Ireland"], "confidence": "confirmed", "notes": "250ml cans with Jamie Hewlett artwork of 2D, Murdoc, Noodle and Russel. UK and Ireland only.", "sources": ["https://barmagazine.co.uk/red-bull-creates-limited-edition-can-gorillaz/"]},
-  {"id": "promo-pacman-2018", "name": "Red Bull × PAC-MAN", "flavor": "Original", "type": "promotional", "years": "2018–2019", "countries": ["?"], "confidence": "single source", "notes": "Maze-design cans, on sale until May 1, 2019. Country not stated by the source.", "sources": ["https://www.alistdaily.com/entertainment/red-bull-pac-man/"]},
-  {"id": "promo-tetris-2025", "name": "Red Bull × Tetris Gaming Can", "flavor": "-", "type": "promotional", "years": "2025", "countries": ["?"], "confidence": "confirmed", "notes": "A can-shaped handheld Tetris console made with My Arcade; 10,000 numbered units. Resold for about triple its price.", "sources": ["https://www.notebookcheck.net/This-Red-Bull-can-that-plays-Tetris-is-already-worth-nearly-triple-its-original-asking-price.1202816.0.html"]},
-  {"id": "promo-street-fighter-30", "name": "Red Bull × Street Fighter 30th Anniversary", "flavor": "Original", "type": "promotional", "years": "2017?", "countries": ["Various"], "confidence": "single source", "notes": "Character design cans (e.g. Ken) sold in various countries.", "sources": ["https://www.energydrinkmania.net/en/news/redbull.html"]},
-  {"id": "promo-toro-rosso-honda-2018", "name": "Red Bull Toro Rosso Honda can", "flavor": "Original", "type": "promotional", "years": "2018", "countries": ["Japan"], "confidence": "single source", "notes": "Sold at Suzuka Circuit and distributed in Honda-related circles.", "sources": ["https://www.energydrinkmania.net/en/about_energydrink/limited_energydrinks.html"]},
-  {"id": "promo-verstappen-2020", "name": "Red Bull Max Verstappen design can", "flavor": "Original", "type": "promotional", "years": "2020", "countries": ["?"], "confidence": "single source", "notes": "Released August 2020.", "sources": ["https://www.energydrinkmania.net/en/about_energydrink/limited_energydrinks.html"]},
-  {"id": "promo-glay-2018", "name": "Red Bull × GLAY", "flavor": "Original", "type": "promotional", "years": "2018", "countries": ["Japan"], "confidence": "confirmed", "notes": "Design cans sold at 7-Eleven in Japan.", "sources": ["https://www.energydrinkmania.net/en/news/2018/10261948.html"]},
-  {"id": "promo-siakam", "name": "Red Bull × Pascal Siakam", "flavor": "Original", "type": "promotional", "years": "?", "countries": ["United States (Indiana)"], "confidence": "confirmed", "notes": "Sold only in Indiana.", "sources": ["https://www.bevindustry.com/articles/98124-pascal-siakam-adorns-limited-edition-red-bull-can"]}
+  {
+    "id": "summer-2015",
+    "name": "Red Bull Summer Edition 2015",
+    "flavor": "Tropical",
+    "type": "seasonal",
+    "years": "2015",
+    "countries": [
+      "United States",
+      "most markets"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Became the Yellow Edition (until 2026 in the US).",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Summer_Editions"
+    ]
+  },
+  {
+    "id": "summer-2016",
+    "name": "Red Bull Summer Edition 2016",
+    "flavor": "Kiwi Apple",
+    "type": "seasonal",
+    "years": "2016",
+    "countries": [
+      "United States",
+      "most markets"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Became the Green Edition until 2021.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Summer_Editions"
+    ]
+  },
+  {
+    "id": "summer-2017",
+    "name": "Red Bull Summer Edition 2017",
+    "flavor": "Grapefruit Twist",
+    "type": "seasonal",
+    "years": "2017",
+    "countries": [
+      "United States",
+      "most markets"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Not made permanent.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Summer_Editions"
+    ]
+  },
+  {
+    "id": "summer-2018",
+    "name": "Red Bull Summer Edition 2018",
+    "flavor": "Coconut Berry",
+    "type": "seasonal",
+    "years": "2018",
+    "countries": [
+      "United States",
+      "most markets"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Became the Coconut (White) Edition.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Summer_Editions"
+    ]
+  },
+  {
+    "id": "summer-2019",
+    "name": "Red Bull Summer Edition 2019",
+    "flavor": "Beach Breeze",
+    "type": "seasonal",
+    "years": "2019",
+    "countries": [
+      "United States",
+      "most markets"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Lychee flavor. Not made permanent.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Summer_Editions"
+    ]
+  },
+  {
+    "id": "summer-2020",
+    "name": "Red Bull Summer Edition 2020",
+    "flavor": "Watermelon",
+    "type": "seasonal",
+    "years": "2020",
+    "countries": [
+      "United States",
+      "most markets"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Became the Red Edition, replacing Cranberry.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Summer_Editions"
+    ]
+  },
+  {
+    "id": "summer-2021",
+    "name": "Red Bull Summer Edition 2021",
+    "flavor": "Dragon Fruit",
+    "type": "seasonal",
+    "years": "2021",
+    "countries": [
+      "United States",
+      "most markets"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Became the Green Edition (Cactus Fruit in the UK).",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Summer_Editions"
+    ]
+  },
+  {
+    "id": "summer-2022",
+    "name": "Red Bull Summer Edition 2022",
+    "flavor": "Strawberry Apricot",
+    "type": "seasonal",
+    "years": "2022",
+    "countries": [
+      "United States",
+      "most markets"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Became the Amber Edition.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Summer_Editions"
+    ]
+  },
+  {
+    "id": "summer-2023",
+    "name": "Red Bull Summer Edition 2023",
+    "flavor": "Juneberry",
+    "type": "seasonal",
+    "years": "2023",
+    "countries": [
+      "United States",
+      "most markets"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Became the Sea Blue Edition in 2024 (Blue Edition in the UK).",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Summer_Editions"
+    ]
+  },
+  {
+    "id": "summer-2024",
+    "name": "Red Bull Summer Edition 2024",
+    "flavor": "Curuba Elderflower",
+    "type": "seasonal",
+    "years": "2024",
+    "countries": [
+      "United States",
+      "most markets"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Became the Green Edition; discontinued in some regions in 2026.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Summer_Editions"
+    ]
+  },
+  {
+    "id": "summer-2025",
+    "name": "Red Bull Summer Edition 2025",
+    "flavor": "White Peach",
+    "type": "seasonal",
+    "years": "2025",
+    "countries": [
+      "United States",
+      "most markets"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Became the Peach Edition, replacing Peach Nectarine.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Summer_Editions"
+    ]
+  },
+  {
+    "id": "summer-2026",
+    "name": "Red Bull Summer Edition 2026",
+    "flavor": "Sudachi Lime",
+    "type": "seasonal",
+    "years": "2026",
+    "countries": [
+      "United States",
+      "most markets"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Became the Yellow Edition, replacing Tropical.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Summer_Editions"
+    ]
+  },
+  {
+    "id": "winter-2016",
+    "name": "Red Bull Winter Edition 2016–2018",
+    "flavor": "Plum Twist",
+    "type": "seasonal",
+    "years": "2016–2018",
+    "countries": [
+      "United States",
+      "most markets"
+    ],
+    "confidence": "fan wiki",
+    "notes": "First Winter Edition; ran three years, replaced by Holiday Spice.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Winter_Editions"
+    ]
+  },
+  {
+    "id": "winter-2019",
+    "name": "Red Bull Winter Edition 2019",
+    "flavor": "Holiday Spice",
+    "type": "seasonal",
+    "years": "2019",
+    "countries": [
+      "United States",
+      "most markets"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Cherry and cinnamon. Not made permanent.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Winter_Editions"
+    ]
+  },
+  {
+    "id": "winter-2020",
+    "name": "Red Bull Winter Edition 2020",
+    "flavor": "Arctic Berry",
+    "type": "seasonal",
+    "years": "2020",
+    "countries": [
+      "United States",
+      "most markets"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Became the Glacier Edition in Europe; back as the 2026 Festive Edition.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Winter_Editions"
+    ]
+  },
+  {
+    "id": "winter-2021",
+    "name": "Red Bull Winter Edition 2021",
+    "flavor": "Pomegranate",
+    "type": "seasonal",
+    "years": "2021",
+    "countries": [
+      "United States",
+      "most markets"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Became the Ruby Edition until about 2023; back as the 2025 Festive Edition.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Winter_Editions"
+    ]
+  },
+  {
+    "id": "winter-2022",
+    "name": "Red Bull Winter Edition 2022",
+    "flavor": "Fig Apple",
+    "type": "seasonal",
+    "years": "2022",
+    "countries": [
+      "United States",
+      "most markets"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Became the Jade Edition.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Winter_Editions"
+    ]
+  },
+  {
+    "id": "winter-2023",
+    "name": "Red Bull Winter Edition 2023",
+    "flavor": "Pear Cinnamon",
+    "type": "seasonal",
+    "years": "2023",
+    "countries": [
+      "United States",
+      "most markets"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Became the Ruby Edition in the UK.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Winter_Editions"
+    ]
+  },
+  {
+    "id": "winter-2024",
+    "name": "Red Bull Winter Edition 2024",
+    "flavor": "Iced Vanilla Berry",
+    "type": "seasonal",
+    "years": "2024",
+    "countries": [
+      "United States",
+      "most markets"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Became the Ice Edition.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Winter_Editions"
+    ]
+  },
+  {
+    "id": "winter-2025",
+    "name": "Red Bull Winter Edition 2025",
+    "flavor": "Fuji Apple Ginger",
+    "type": "seasonal",
+    "years": "2025",
+    "countries": [
+      "United States",
+      "most markets"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Became the Apple Edition.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Winter_Editions"
+    ]
+  },
+  {
+    "id": "winter-2026",
+    "name": "Red Bull Winter Edition 2026",
+    "flavor": "Pistachio & Berries",
+    "type": "seasonal",
+    "years": "2026",
+    "countries": [
+      "United States",
+      "most markets"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Current Winter Edition in the US and most markets.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Winter_Editions"
+    ]
+  },
+  {
+    "id": "spring-2024",
+    "name": "Red Bull Spring Edition 2024",
+    "flavor": "Wild Berry",
+    "type": "seasonal",
+    "years": "2024",
+    "countries": [
+      "United States",
+      "most markets"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Became the Pink Edition.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Spring_Editions"
+    ]
+  },
+  {
+    "id": "spring-2025",
+    "name": "Red Bull Spring Edition 2025",
+    "flavor": "Grapefruit & Blossom",
+    "type": "seasonal",
+    "years": "2025",
+    "countries": [
+      "United States"
+    ],
+    "confidence": "confirmed by Red Bull",
+    "notes": "First-ever US Spring Edition, nationwide from March 3, 2025, while supplies last. Became the Lilac Edition.",
+    "sources": [
+      "https://www.redbull.com/us-en/red-bull-spring-edition-grapefruit-blossom",
+      "https://red-bull.fandom.com/wiki/Spring_Editions"
+    ],
+    "date": "2025-03-03"
+  },
+  {
+    "id": "spring-2026",
+    "name": "Red Bull Spring Edition 2026",
+    "flavor": "Cherry Sakura (regular & sugarfree)",
+    "type": "seasonal",
+    "years": "2026",
+    "countries": [
+      "United States"
+    ],
+    "confidence": "confirmed by Red Bull",
+    "notes": "US nationwide from February 23, 2026, while supplies last. Later the permanent Cherry Edition in many countries.",
+    "sources": [
+      "https://www.redbull.com/us-en/red-bull-spring-edition-grapefruit-blossom",
+      "https://red-bull.fandom.com/wiki/Cherry_Edition"
+    ],
+    "date": "2026-02-23"
+  },
+  {
+    "id": "red-cranberry",
+    "name": "Red Bull Red Edition",
+    "flavor": "Cranberry",
+    "type": "discontinued",
+    "years": "2013–2020",
+    "countries": [
+      "United States"
+    ],
+    "confidence": "fan wiki",
+    "notes": "One of the three original Editions; replaced by Watermelon.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Red_Edition"
+    ]
+  },
+  {
+    "id": "blue-blueberry",
+    "name": "Red Bull Blue Edition",
+    "flavor": "Blueberry",
+    "type": "discontinued",
+    "years": "2013–early 2026",
+    "countries": [
+      "United States"
+    ],
+    "confidence": "fan wiki",
+    "notes": "One of the three original Editions; discontinued in early 2026.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Blue_Edition"
+    ]
+  },
+  {
+    "id": "silver-lime",
+    "name": "Red Bull Silver Edition",
+    "flavor": "Lime",
+    "type": "discontinued",
+    "years": "2013–2016",
+    "countries": [
+      "United States"
+    ],
+    "confidence": "fan wiki",
+    "notes": "One of the three original Editions; discontinued by March 2016.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Silver_Edition"
+    ]
+  },
+  {
+    "id": "orange-tangerine",
+    "name": "Red Bull Orange Edition",
+    "flavor": "Tangerine",
+    "type": "discontinued",
+    "years": "2016–2020",
+    "countries": [
+      "United States"
+    ],
+    "confidence": "fan wiki",
+    "notes": "The Orange Edition was discontinued in 2020.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Orange_Edition"
+    ]
+  },
+  {
+    "id": "green-kiwi-apple",
+    "name": "Red Bull Green Edition",
+    "flavor": "Kiwi Apple",
+    "type": "discontinued",
+    "years": "2016–2021",
+    "countries": [
+      "United States"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Replaced by Dragon Fruit.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Green_Edition"
+    ]
+  },
+  {
+    "id": "green-dragon-fruit",
+    "name": "Red Bull Green Edition",
+    "flavor": "Dragon Fruit",
+    "type": "discontinued",
+    "years": "2021–2025",
+    "countries": [
+      "United States"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Replaced by Curuba Elderflower in September 2024.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Green_Edition"
+    ]
+  },
+  {
+    "id": "green-curuba",
+    "name": "Red Bull Green Edition",
+    "flavor": "Curuba Elderflower",
+    "type": "discontinued",
+    "years": "2024–2026",
+    "countries": [
+      "United States"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Discontinued in some regions in 2026.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Green_Edition"
+    ]
+  },
+  {
+    "id": "peach-nectarine",
+    "name": "Red Bull Peach Edition",
+    "flavor": "Peach Nectarine",
+    "type": "discontinued",
+    "years": "2019–2025",
+    "countries": [
+      "United States"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Replaced by White Peach.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Peach_Edition"
+    ]
+  },
+  {
+    "id": "yellow-tropical-us",
+    "name": "Red Bull Yellow Edition",
+    "flavor": "Tropical",
+    "type": "discontinued",
+    "years": "2015–2026",
+    "countries": [
+      "United States"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Replaced by Sudachi Lime in the US; Tropical is still sold in many countries.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Yellow_Edition"
+    ]
+  },
+  {
+    "id": "ruby-pomegranate",
+    "name": "Red Bull Ruby Edition",
+    "flavor": "Pomegranate",
+    "type": "discontinued",
+    "years": "2021–~2023",
+    "countries": [
+      "United States"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Back for a limited time as the 2025 Festive Edition in the Advent Calendar.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Ruby_Edition"
+    ]
+  },
+  {
+    "id": "wild-cherry-sf",
+    "name": "Red Bull Sugarfree Wild Cherry",
+    "flavor": "Wild Cherry",
+    "type": "discontinued",
+    "years": "2015–?",
+    "countries": [
+      "United States"
+    ],
+    "confidence": "sources disagree",
+    "notes": "A sugarfree-only flavor. The wiki gives both 2016 and 2025 as end years.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Cherry_Edition"
+    ]
+  },
+  {
+    "id": "us-red-sf-watermelon",
+    "name": "Red Bull Red Edition Sugarfree",
+    "flavor": "Watermelon",
+    "type": "discontinued",
+    "years": "2024–2026",
+    "countries": [
+      "United States"
+    ],
+    "confidence": "confirmed",
+    "notes": "Sugarfree version launched July 2024; reported as being discontinued in 2026.",
+    "sources": [
+      "https://sporked.com/article/4-discontinued-red-bull-flavors-2026/"
+    ]
+  },
+  {
+    "id": "us-amber-sf",
+    "name": "Red Bull Amber Edition Sugarfree",
+    "flavor": "Strawberry Apricot",
+    "type": "discontinued",
+    "years": "2024–2026",
+    "countries": [
+      "United States"
+    ],
+    "confidence": "confirmed",
+    "notes": "Sugarfree version launched July 2024; reported as being discontinued in 2026.",
+    "sources": [
+      "https://sporked.com/article/4-discontinued-red-bull-flavors-2026/"
+    ]
+  },
+  {
+    "id": "us-cola",
+    "name": "Red Bull Cola",
+    "flavor": "Cola",
+    "type": "discontinued",
+    "years": "?–2011 (US)",
+    "countries": [
+      "United States"
+    ],
+    "confidence": "confirmed",
+    "notes": "US distribution ended in 2011; continued for a time in Austria and Germany.",
+    "sources": [
+      "https://www.historyoasis.com/post/discontinued-red-bull-flavors"
+    ]
+  },
+  {
+    "id": "us-total-zero",
+    "name": "Red Bull Total Zero",
+    "flavor": "-",
+    "type": "discontinued",
+    "years": "2012",
+    "countries": [
+      "United States"
+    ],
+    "confidence": "single source",
+    "notes": "",
+    "sources": [
+      "https://visualfoodie.com/the-timeline-of-every-new-red-bull-flavor/"
+    ]
+  },
+  {
+    "id": "jp-sakura-2016",
+    "name": "Red Bull Spring Edition (Japan)",
+    "flavor": "Sakura",
+    "type": "seasonal",
+    "years": "2016",
+    "countries": [
+      "Japan"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Japan’s first Spring Edition. Not made permanent.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Spring_Editions"
+    ]
+  },
+  {
+    "id": "jp-sunny-beam-2020",
+    "name": "Red Bull Summer Edition (Japan)",
+    "flavor": "Sunny Beam",
+    "type": "seasonal",
+    "years": "2020",
+    "countries": [
+      "Japan"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Pear and passion fruit.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Summer_Editions"
+    ]
+  },
+  {
+    "id": "jp-refreshing-splash",
+    "name": "Red Bull Green Edition (Japan)",
+    "flavor": "Refreshing Splash",
+    "type": "discontinued",
+    "years": "2021–2022",
+    "countries": [
+      "Japan"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Lime flavor, limited edition.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Green_Edition"
+    ]
+  },
+  {
+    "id": "jp-ocean-blast",
+    "name": "Red Bull Blue Edition (Japan)",
+    "flavor": "Ocean Blast",
+    "type": "discontinued",
+    "years": "2022–2024",
+    "countries": [
+      "Japan"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Lychee flavor, limited edition.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Blue_Edition"
+    ]
+  },
+  {
+    "id": "jp-sunrise-spark",
+    "name": "Red Bull Orange Edition (Japan)",
+    "flavor": "Sunrise Spark",
+    "type": "discontinued",
+    "years": "2022–2023",
+    "countries": [
+      "Japan"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Iyokan citrus flavor.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Orange_Edition"
+    ]
+  },
+  {
+    "id": "jp-vivid-flash",
+    "name": "Red Bull Ruby Edition (Japan)",
+    "flavor": "Vivid Flash",
+    "type": "discontinued",
+    "years": "2022–2023",
+    "countries": [
+      "Japan"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Mangosteen flavor.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Ruby_Edition"
+    ]
+  },
+  {
+    "id": "jp-mango-pineapple",
+    "name": "Red Bull Summer Edition (Japan)",
+    "flavor": "Mango Pineapple",
+    "type": "seasonal",
+    "years": "2023",
+    "countries": [
+      "Japan"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Limited edition.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Summer_Editions"
+    ]
+  },
+  {
+    "id": "jp-citrus-mandarin",
+    "name": "Red Bull Winter Edition (Japan)",
+    "flavor": "Citrus Mandarin",
+    "type": "seasonal",
+    "years": "2023/2024",
+    "countries": [
+      "Japan"
+    ],
+    "confidence": "sources disagree",
+    "notes": "The wiki gives both 2023 and 2024.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Winter_Editions"
+    ]
+  },
+  {
+    "id": "jp-pink-grapefruit",
+    "name": "Red Bull Spring Edition (Japan)",
+    "flavor": "Pink Grapefruit",
+    "type": "seasonal",
+    "years": "2024",
+    "countries": [
+      "Japan"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Limited edition.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Spring_Editions"
+    ]
+  },
+  {
+    "id": "jp-lime-2024",
+    "name": "Red Bull Summer Edition (Japan)",
+    "flavor": "Lime",
+    "type": "seasonal",
+    "years": "2024",
+    "countries": [
+      "Japan"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Limited edition.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Summer_Editions"
+    ]
+  },
+  {
+    "id": "jp-strawberry-2025",
+    "name": "Red Bull Spring Edition (Japan)",
+    "flavor": "Strawberry",
+    "type": "seasonal",
+    "years": "2025",
+    "countries": [
+      "Japan"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Limited edition.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Spring_Editions"
+    ]
+  },
+  {
+    "id": "jp-groovy-fizz",
+    "name": "Red Bull Red Edition (Japan)",
+    "flavor": "Groovy Fizz",
+    "type": "discontinued",
+    "years": "?",
+    "countries": [
+      "Japan"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Similar flavor profile to Strawberry Apricot.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Japanese_Editions"
+    ]
+  },
+  {
+    "id": "jp-wild-passion",
+    "name": "Red Bull Red Edition (Japan)",
+    "flavor": "Wild Passion",
+    "type": "discontinued",
+    "years": "?",
+    "countries": [
+      "Japan"
+    ],
+    "confidence": "fan wiki",
+    "notes": "",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Japanese_Editions"
+    ]
+  },
+  {
+    "id": "jp-fresh-breeze",
+    "name": "Red Bull White Edition (Japan)",
+    "flavor": "Fresh Breeze",
+    "type": "discontinued",
+    "years": "?",
+    "countries": [
+      "Japan"
+    ],
+    "confidence": "fan wiki",
+    "notes": "",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Japanese_Editions"
+    ]
+  },
+  {
+    "id": "br-maracuja-melao",
+    "name": "Red Bull Summer Edition (Brazil)",
+    "flavor": "Passion Fruit & Melon",
+    "type": "seasonal",
+    "years": "2024",
+    "countries": [
+      "Brazil"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Permanent as the Melão Edition from 2025.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Melão_Edition"
+    ]
+  },
+  {
+    "id": "festive-2025",
+    "name": "Red Bull Festive Edition 2025",
+    "flavor": "Pomegranate",
+    "type": "seasonal",
+    "years": "2025",
+    "countries": [
+      "?"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Limited release in the Red Bull Advent Calendar.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Ruby_Edition"
+    ]
+  },
+  {
+    "id": "festive-2026",
+    "name": "Red Bull Festive Edition 2026",
+    "flavor": "Arctic Berry",
+    "type": "seasonal",
+    "years": "2026",
+    "countries": [
+      "?"
+    ],
+    "confidence": "fan wiki",
+    "notes": "Limited release in the Red Bull Advent Calendar.",
+    "sources": [
+      "https://red-bull.fandom.com/wiki/Glacier_Edition"
+    ]
+  },
+  {
+    "id": "promo-gorillaz-2017",
+    "name": "Red Bull × Gorillaz",
+    "flavor": "Original & Sugarfree",
+    "type": "promotional",
+    "years": "2017",
+    "countries": [
+      "United Kingdom",
+      "Ireland"
+    ],
+    "confidence": "confirmed",
+    "notes": "250ml cans with Jamie Hewlett artwork of 2D, Murdoc, Noodle and Russel. UK and Ireland only.",
+    "sources": [
+      "https://barmagazine.co.uk/red-bull-creates-limited-edition-can-gorillaz/"
+    ]
+  },
+  {
+    "id": "promo-pacman-2018",
+    "name": "Red Bull × PAC-MAN",
+    "flavor": "Original",
+    "type": "promotional",
+    "years": "2018–2019",
+    "countries": [
+      "?"
+    ],
+    "confidence": "single source",
+    "notes": "Maze-design cans, on sale until May 1, 2019. Country not stated by the source.",
+    "sources": [
+      "https://www.alistdaily.com/entertainment/red-bull-pac-man/"
+    ]
+  },
+  {
+    "id": "promo-tetris-2025",
+    "name": "Red Bull × Tetris Gaming Can",
+    "flavor": "-",
+    "type": "promotional",
+    "years": "2025",
+    "countries": [
+      "?"
+    ],
+    "confidence": "confirmed",
+    "notes": "A can-shaped handheld Tetris console made with My Arcade; 10,000 numbered units. Resold for about triple its price.",
+    "sources": [
+      "https://www.notebookcheck.net/This-Red-Bull-can-that-plays-Tetris-is-already-worth-nearly-triple-its-original-asking-price.1202816.0.html"
+    ]
+  },
+  {
+    "id": "promo-street-fighter-30",
+    "name": "Red Bull × Street Fighter 30th Anniversary",
+    "flavor": "Original",
+    "type": "promotional",
+    "years": "2017?",
+    "countries": [
+      "Various"
+    ],
+    "confidence": "single source",
+    "notes": "Character design cans (e.g. Ken) sold in various countries.",
+    "sources": [
+      "https://www.energydrinkmania.net/en/news/redbull.html"
+    ]
+  },
+  {
+    "id": "promo-toro-rosso-honda-2018",
+    "name": "Red Bull Toro Rosso Honda can",
+    "flavor": "Original",
+    "type": "promotional",
+    "years": "2018",
+    "countries": [
+      "Japan"
+    ],
+    "confidence": "single source",
+    "notes": "Sold at Suzuka Circuit and distributed in Honda-related circles.",
+    "sources": [
+      "https://www.energydrinkmania.net/en/about_energydrink/limited_energydrinks.html"
+    ]
+  },
+  {
+    "id": "promo-verstappen-2020",
+    "name": "Red Bull Max Verstappen design can",
+    "flavor": "Original",
+    "type": "promotional",
+    "years": "2020",
+    "countries": [
+      "?"
+    ],
+    "confidence": "single source",
+    "notes": "Released August 2020.",
+    "sources": [
+      "https://www.energydrinkmania.net/en/about_energydrink/limited_energydrinks.html"
+    ]
+  },
+  {
+    "id": "promo-glay-2018",
+    "name": "Red Bull × GLAY",
+    "flavor": "Original",
+    "type": "promotional",
+    "years": "2018",
+    "countries": [
+      "Japan"
+    ],
+    "confidence": "confirmed",
+    "notes": "Design cans sold at 7-Eleven in Japan.",
+    "sources": [
+      "https://www.energydrinkmania.net/en/news/2018/10261948.html"
+    ]
+  },
+  {
+    "id": "promo-siakam",
+    "name": "Red Bull × Pascal Siakam",
+    "flavor": "Original",
+    "type": "promotional",
+    "years": "?",
+    "countries": [
+      "United States (Indiana)"
+    ],
+    "confidence": "confirmed",
+    "notes": "Sold only in Indiana.",
+    "sources": [
+      "https://www.bevindustry.com/articles/98124-pascal-siakam-adorns-limited-edition-red-bull-can"
+    ]
+  },
+  {
+    "id": "winter-2024-pomegranate-mea",
+    "name": "Red Bull Winter Edition 2024 (Middle East, Africa & Kazakhstan)",
+    "flavor": "Pomegranate",
+    "type": "seasonal",
+    "years": "2024",
+    "countries": [
+      "Middle East & Africa",
+      "Kazakhstan"
+    ],
+    "confidence": "confirmed by Red Bull",
+    "notes": "Regional Winter Edition: announced for the Middle East & Africa in February 2024 and for Kazakhstan in November 2024.",
+    "sources": [
+      "https://www.redbull.com/mea-en/elevate-your-winter-with-red-bull-winter-edition-pomegranate",
+      "https://www.redbull.com/kz-ru/red-bull-winter-edition-pomegranate"
+    ],
+    "date": "2024-02-18"
+  }
 ]

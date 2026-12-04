@@ -22,7 +22,7 @@ const countryOf = (locale) => {
 
 // Article URLs about the drink, not video games, events or expeditions.
 const DRINK = /(red-?bull[a-z0-9-]*-(edition|edicion|edicao|editie|edycja|edice|edizione|kiadas)|(winter|summer|spring|autumn|fall|festive|limited)-edition[a-z0-9-]*(red-?bull|flavou?r|can|dose|lata)|limited-edition-red-bull-can|red-bull-editions?-)/i;
-const NOT_DRINK = /game|definitive|champion|complete-edition|arcade|review|tips|guide|expedition|rampage|gopro|konsol|console|remake|xbox|playstation|founders|aston-martin|racing|mocktail|mokteil|cocktail|coctel|recipe|receta|rezept|athlete|video|festival|holy-ride|crash|batalla|symphonic|x-alps|dance-your-style|bc-one|flugtag|soapbox|campeon|torneo|tournament/i;
+const NOT_DRINK = /\/events?\/|game|definitive|champion|complete-edition|arcade|review|tips|guide|expedition|rampage|gopro|konsol|console|remake|xbox|playstation|founders|aston-martin|racing|mocktail|mokteil|cocktail|coctel|recipe|receta|rezept|athlete|video|festival|holy-ride|crash|batalla|symphonic|x-alps|dance-your-style|bc-one|flugtag|soapbox|campeon|torneo|tournament/i;
 
 async function candidateUrls() {
   const urls = new Map();
@@ -42,7 +42,7 @@ async function candidateUrls() {
 
 // English "available … February 23(, 2026)" style dates, with the sentence they came from.
 const MONTHS = 'january|february|march|april|may|june|july|august|september|october|november|december';
-const AVAIL = new RegExp(`[^.!?]*\\b(available|on shelves|in stores|launch(?:es|ing)?|hits? shelves|from|starting|beginning)\\b[^.!?]*\\b(${MONTHS})\\s+\\d{1,2}(?:st|nd|rd|th)?(?:,?\\s*(20\\d\\d))?[^.!?]*[.!?]`, 'i');
+const AVAIL = new RegExp(`[^.!?]*\\b(available|on shelves|in stores|hits? shelves|in retailers|nationwide)\\b[^.!?]*\\b(${MONTHS})\\s+\\d{1,2}(?:st|nd|rd|th)?(?:,?\\s*(20\\d\\d))?[^.!?]*[.!?]`, 'i');
 const MONTH_DAY = new RegExp(`\\b(${MONTHS})\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s*(20\\d\\d))?`, 'i');
 
 function availability(text, published) {
@@ -62,6 +62,15 @@ function availability(text, published) {
 module.exports = { DRINK, NOT_DRINK, availability };
 if (require.main === module) (async () => {
   const known = new Map(JSON.parse(fs.existsSync(OUT[0]) ? fs.readFileSync(OUT[0], 'utf8') : '[]').map((x) => [x.url, x]));
+  // Re-check stored entries against today's rules, without reading them again.
+  for (const [u, x] of known) {
+    if (NOT_DRINK.test(u)) { known.delete(u); continue; }
+    const ref = (x.updated || '') > (x.published || '') ? x.updated : x.published;
+    const { available_text, available_from } = x.available_text ? availability(x.available_text, ref) : {};
+    delete x.available_text; delete x.available_from;
+    if (available_from) Object.assign(x, { available_text, available_from });
+    else if (available_text) x.available_text = available_text;
+  }
   const found = await candidateUrls();
   const todo = [...found].filter(([u, lm]) => !known.has(u) || (lm && known.get(u).lastmod && lm !== known.get(u).lastmod));
   // Newest articles first, so this season's launches are picked up straight away.
