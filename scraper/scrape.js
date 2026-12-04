@@ -182,23 +182,32 @@ async function crawlLocale(browser, { locale, country }, disallows) {
   return { entries: [...found.values()], visited, errors };
 }
 
+// Telegram's API sometimes times out from GitHub's servers: retry a few times.
+async function tgFetch(url, opts) {
+  for (let i = 1; ; i++) {
+    try { return await fetch(url, opts); }
+    catch (e) { if (i >= 4) throw e; console.error(`Telegram connect failed (try ${i}), retrying…`); await new Promise((r) => setTimeout(r, 3000 * i)); }
+  }
+}
+
 async function sendTelegram(items) {
   const token = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chat || !items.length) return;
   const api = `https://api.telegram.org/bot${token}`;
   for (const e of items.slice(0, 20)) {
-    const caption = `🆕 New Red Bull edition spotted\n${e.name}\n📍 ${e.country}\n${e.url}`;
+    const english = e.name_en && !/^[\x00-\x7F]*$/.test(e.name) ? `\n🇬🇧 ${e.name_en}` : '';
+    const caption = `🆕 New Red Bull edition spotted\n${e.name}${english}\n📍 ${e.country}\n${e.url}`;
     const body = e.image
       ? { method: 'sendPhoto', payload: { chat_id: chat, photo: e.image, caption } }
       : { method: 'sendMessage', payload: { chat_id: chat, text: caption } };
-    const res = await fetch(`${api}/${body.method}`, {
+    const res = await tgFetch(`${api}/${body.method}`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body.payload),
     });
     if (!res.ok) console.error('Telegram error', res.status, (await res.text()).slice(0, 200));
     await sleep(1100);
   }
   if (items.length > 20) {
-    await fetch(`${api}/sendMessage`, {
+    await tgFetch(`${api}/sendMessage`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ chat_id: chat, text: `…and ${items.length - 20} more new editions today.` }),
     });
