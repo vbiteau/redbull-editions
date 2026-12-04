@@ -32,6 +32,17 @@
   .badge.past { background:#5b6478; }
   .warn { color:#f0b429; font-size:.75rem; margin-top:4px; }
   .src { color:var(--muted); font-size:.75rem; margin-top:6px; display:inline-block; }
+  .flags { font-size:1rem; margin-top:6px; line-height:1.4; word-break:break-all; }
+  .ed { color:#cfd6e6; font-size:.8rem; margin-top:4px; }
+  dialog { background:var(--card); color:var(--text); border:none; border-radius:14px; padding:0; width:min(560px, 94vw); max-height:85vh; }
+  dialog::backdrop { background:rgba(0,0,0,.6); }
+  .dlg-head { position:sticky; top:0; background:var(--card); padding:14px 16px; border-bottom:1px solid #2c3550; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .dlg-head h2 { margin:0; font-size:1.15rem; }
+  .x { background:none; border:none; color:var(--text); font-size:1.5rem; cursor:pointer; }
+  .row { display:flex; gap:10px; align-items:center; padding:10px 16px; border-bottom:1px solid #232b40; text-decoration:none; color:inherit; }
+  .row img, .row .mini { width:52px; height:52px; object-fit:contain; background:#fff; border-radius:8px; flex:none; }
+  .row .mini { background:#232b40; display:grid; place-items:center; }
+  .row .t { font-size:.9rem; } .row .m { color:var(--muted); font-size:.8rem; }
   footer { color:var(--muted); font-size:.8rem; text-align:center; padding:20px; }
   .empty { grid-column:1/-1; color:var(--muted); text-align:center; padding:40px; }
 </style>
@@ -42,7 +53,8 @@
   <p class="sub">Every edition we can find, country by country, past and present. Checked daily. Tap a card for its source.</p>
 </header>
 <div class="tabs" id="tabs">
-  <button class="tab on" data-tab="now">On sale now</button>
+  <button class="tab on" data-tab="flavors">Flavors</button>
+  <button class="tab" data-tab="now">On sale now</button>
   <button class="tab" data-tab="past">Past &amp; seasonal</button>
   <button class="tab" data-tab="promo">Promotional</button>
   <button class="tab" data-tab="all">All</button>
@@ -53,19 +65,21 @@
   <select id="sort">
     <option value="new">Newest first</option>
     <option value="name">Name A–Z</option>
-    <option value="country">Country</option>
+    <option value="country">Country / most countries</option>
   </select>
 </div>
 <div class="stats" id="stats"></div>
+<dialog id="dlg"><div class="dlg-head"><h2></h2><button class="x" aria-label="Close">×</button></div><div class="dlg-body"></div></dialog>
 <main id="grid"><div class="empty">Loading…</div></main>
 <footer>Fan project. Not affiliated with, endorsed by or sponsored by Red Bull GmbH. Product names and images belong to their owners.</footer>
 <script>
   const NEW_DAYS = 14;
   const grid = document.getElementById('grid');
   const q = document.getElementById('q'), countrySel = document.getElementById('country'), sortSel = document.getElementById('sort');
-  let items = [], tab = 'now';
+  let items = [], scrapedAll = [], tab = 'flavors';
   const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-  const isNew = (d) => d && (Date.now() - new Date(d)) / 864e5 <= NEW_DAYS;
+  let firstDay = '';  // the tracker's first run: everything seen that day is the starting catalog, not "new"
+  const isNew = (d) => d && d > firstDay && (Date.now() - new Date(d)) / 864e5 <= NEW_DAYS;
   const ascii = (s) => /^[\x00-\x7F]*$/.test(s || '');
 
   // Scraped editions (on Red Bull's sites) and the hand-made archive share one card format.
@@ -91,7 +105,59 @@
     };
   }
 
+  const flag = (loc) => loc ? loc.slice(0, 2).toUpperCase().replace(/./g, (ch) => String.fromCodePoint(127397 + ch.charCodeAt(0))) : '';
+  let groups = [];
+  function buildGroups(scraped, latest) {
+    const byFlavor = {};
+    for (const e of scraped) (byFlavor[e.flavor] = byFlavor[e.flavor] || []).push(e);
+    groups = Object.entries(byFlavor).map(([flavor, list]) => {
+      list.sort((a, b) => a.country.localeCompare(b.country));
+      const withImg = list.filter((e) => e.image);
+      const pick = withImg.find((e) => /-en$/.test(e.locale)) || withImg[0];
+      const eds = {};
+      list.forEach((e) => { const k = e.edition || 'Core range'; eds[k] = (eds[k] || 0) + 1; });
+      return {
+        flavor, list, image: pick?.image || '', live: list.some((e) => e.last_seen >= latest),
+        editions: Object.entries(eds).sort((a, b) => b[1] - a[1]),
+        newest: list.reduce((m, e) => (e.first_seen > m ? e.first_seen : m), ''),
+        text: `${flavor} ${list.map((e) => `${e.name} ${e.country} ${e.edition}`).join(' ')}`,
+      };
+    });
+  }
+  function renderFlavors() {
+    const term = q.value.trim().toLowerCase(), c = countrySel.value, s = sortSel.value;
+    let list = groups.filter((g) => (!c || g.list.some((e) => e.country === c)) && (!term || g.text.toLowerCase().includes(term)));
+    list.sort((a, b) => s === 'name' ? a.flavor.localeCompare(b.flavor)
+      : s === 'country' ? b.list.length - a.list.length || a.flavor.localeCompare(b.flavor)
+      : b.newest.localeCompare(a.newest) || b.list.length - a.list.length);
+    document.getElementById('stats').textContent = `${list.length} flavors · ${groups.reduce((n, g) => n + g.list.length, 0)} cans in ${new Set(groups.flatMap((g) => g.list.map((e) => e.country))).size} countries`;
+    grid.innerHTML = list.length ? list.map((g, i) => {
+      const n = g.list.length, rare = n === 1;
+      return `<a class="card" href="#" data-g="${esc(g.flavor)}">
+        ${rare ? '<span class="badge promo">Only 1 country</span>' : isNew(g.newest) ? '<span class="badge">NEW</span>' : ''}
+        ${g.image ? `<img loading="lazy" src="${esc(g.image)}" alt="${esc(g.flavor)}">` : '<div class="ph">🥫</div>'}
+        <div class="body">
+          <div class="name">${esc(g.flavor)}</div>
+          <div class="ed">${esc(g.editions.map(([k]) => k).join(' · '))}</div>
+          <div class="meta">🌍 ${n} ${n === 1 ? 'country' : 'countries'}</div>
+          <div class="flags">${[...new Set(g.list.map((e) => flag(e.locale)))].join('')}</div>
+        </div></a>`;
+    }).join('') : '<div class="empty">No flavors match.</div>';
+  }
+  function openFlavor(name) {
+    const g = groups.find((x) => x.flavor === name); if (!g) return;
+    const d = document.getElementById('dlg');
+    d.querySelector('h2').textContent = `${g.flavor} · ${g.list.length} ${g.list.length === 1 ? 'country' : 'countries'}`;
+    d.querySelector('.dlg-body').innerHTML = g.list.map((e) => `
+      <a class="row" href="${esc(e.url)}" target="_blank" rel="noopener">
+        ${e.image ? `<img loading="lazy" src="${esc(e.image)}" alt="">` : '<div class="mini">🥫</div>'}
+        <div><div class="t">${flag(e.locale)} ${esc(e.country)}${e.edition ? ' · ' + esc(e.edition) : ''}</div>
+        <div class="m">${esc(e.name)}</div></div></a>`).join('');
+    d.showModal();
+  }
+
   function render() {
+    if (tab === 'flavors') return renderFlavors();
     const term = q.value.trim().toLowerCase(), c = countrySel.value;
     let list = items.filter((e) => (tab === 'all' || e.group === tab) &&
       (!c || e.countries.some((x) => x.startsWith(c))) && (!term || e.text.toLowerCase().includes(term)));
@@ -115,12 +181,20 @@
 
   const get = (f) => fetch(f, { cache: 'no-store' }).then((r) => r.ok ? r.json() : []).catch(() => []);
   Promise.all([get('editions.json'), get('archive.json')]).then(([scraped, archive]) => {
+    firstDay = scraped.reduce((m, e) => (!m || e.first_seen < m ? e.first_seen : m), '');
     const latest = scraped.reduce((m, e) => (e.last_seen > m ? e.last_seen : m), '');
     items = [...scraped.map((e) => fromScraped(e, latest)), ...archive.map(fromArchive)];
+    buildGroups(scraped, latest);
     [...new Set(items.flatMap((e) => e.countries).filter((x) => x && !/^[?]|Various/.test(x)).map((x) => x.replace(/ \(.*\)$/, '')))]
       .sort().forEach((c) => countrySel.add(new Option(c, c)));
     render();
   });
+  grid.addEventListener('click', (ev) => {
+    const c = ev.target.closest('[data-g]'); if (!c) return;
+    ev.preventDefault(); openFlavor(c.dataset.g);
+  });
+  document.querySelector('#dlg .x').addEventListener('click', () => document.getElementById('dlg').close());
+  document.getElementById('dlg').addEventListener('click', (ev) => { if (ev.target.id === 'dlg') ev.target.close(); });
   [q, countrySel, sortSel].forEach((el) => el.addEventListener('input', render));
   document.getElementById('tabs').addEventListener('click', (ev) => {
     const b = ev.target.closest('.tab'); if (!b) return;

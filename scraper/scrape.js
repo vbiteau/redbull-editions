@@ -13,6 +13,7 @@
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
+const { classify, editionName } = require('./flavors');
 
 const ROOT = path.join(__dirname, '..');
 const BASE = (process.env.BASE_URL || 'https://www.redbull.com').replace(/\/$/, '');
@@ -224,11 +225,11 @@ async function sendTelegram(items) {
   const hidden = new Set(readJson(HIDDEN_FILE, []));
   const isBaseline = Object.keys(db).length === 0;
   const disallows = await loadDisallows();
-  const browser = await chromium.launch();
+  const browser = process.env.REPROCESS_ONLY ? null : await chromium.launch();
   const report = { date: today, base: BASE, baseline: isBaseline, locales: {} };
   const newItems = [];
 
-  for (const c of countries) {
+  for (const c of process.env.REPROCESS_ONLY ? [] : countries) {
     console.log(`→ ${c.locale} (${c.country})`);
     const r = await crawlLocale(browser, c, disallows);
     report.locales[c.locale] = { visited: r.visited, found: r.entries.length, errors: r.errors.slice(0, 10) };
@@ -243,17 +244,18 @@ async function sendTelegram(items) {
     }
     console.log(`  visited ${r.visited}, found ${r.entries.length}, errors ${r.errors.length}`);
   }
-  await browser.close();
+  if (browser) await browser.close();
 
   // Clean up older entries too: drop listing pages, re-clean names.
   for (const [u, e] of Object.entries(db)) {
     if (isListingPage(e.slug)) { delete db[u]; continue; }
     e.name = cleanName(e.name); e.name_en = englishFromSlug(e.slug);
+    Object.assign(e, classify(e), { edition: editionName(e.slug) });
   }
 
   report.new = newItems.map((e) => e.url);
   writeJson(DATA_FILE, db);
-  writeJson(REPORT_FILE, report);
+  if (!process.env.REPROCESS_ONLY) writeJson(REPORT_FILE, report);
   writeJson(SITE_FILE, Object.values(db).filter((e) => !hidden.has(e.url)));
 
   console.log(`New editions: ${newItems.length}${isBaseline ? ' (baseline run, no alerts sent)' : ''}`);
