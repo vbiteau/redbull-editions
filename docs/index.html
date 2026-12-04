@@ -97,10 +97,10 @@
     const promo = a.type === 'promotional';
     return {
       group: promo ? 'promo' : 'past', title: a.name, sub: a.flavor && a.flavor !== '-' ? a.flavor : '', image: a.image || '',
-      countries: a.countries, link: a.sources[0], date: String(a.years).match(/\d{4}/)?.[0] || '0000',
-      meta: `📍 ${a.countries.join(', ')} · ${a.years}`,
+      countries: a.countries, link: a.sources[0], date: a.date || String(a.years).match(/\d{4}/)?.[0] || '0000',
+      meta: `📍 ${a.countries.join(', ')} · ${a.date ? new Date(a.date + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : a.years}`,
       badge: promo ? ['Promo', 'promo'] : a.type === 'seasonal' ? ['Seasonal', 'past'] : ['Discontinued', 'past'],
-      warn: a.confidence !== 'confirmed' ? `⚠ ${a.confidence}` : '', notes: a.notes,
+      warn: ({ 'confirmed by Red Bull': '✓ Date confirmed by Red Bull', 'fan wiki': 'Source: Red Bull fan wiki', 'confirmed': '' })[a.confidence] ?? `⚠ ${a.confidence}`, notes: a.notes,
       text: `${a.name} ${a.flavor} ${a.countries.join(' ')} ${a.years} ${a.notes}`,
     };
   }
@@ -174,7 +174,7 @@
           <div class="name">${esc(e.title)}</div>
           ${e.sub ? `<div class="meta">${esc(e.sub)}</div>` : ''}
           <div class="meta">${esc(e.meta)}</div>
-          ${e.warn ? `<div class="warn">${esc(e.warn)}</div>` : ''}
+          ${e.warn ? `<div class="warn" style="${e.ok ? 'color:#3ecf8e' : /^Source/.test(e.warn) ? 'color:var(--muted)' : ''}">${esc(e.warn)}</div>` : ''}
         </div>
       </a>`).join('') : '<div class="empty">Nothing here yet.</div>';
   }
