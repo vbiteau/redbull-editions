@@ -24,6 +24,14 @@
   .card .name { font-weight:600; font-size:.95rem; line-height:1.25; }
   .card .meta { color:var(--muted); font-size:.8rem; margin-top:4px; }
   .badge { position:absolute; top:8px; left:8px; background:var(--new); color:#fff; font-size:.7rem; font-weight:700; padding:3px 7px; border-radius:6px; }
+  .tabs { display:flex; gap:6px; max-width:1100px; margin:12px auto 0; padding:0 16px; overflow-x:auto; }
+  .tab { background:var(--card); color:var(--muted); border:1px solid #2c3550; border-radius:999px; padding:8px 14px; font-size:.9rem; white-space:nowrap; cursor:pointer; }
+  .tab.on { background:var(--accent); color:#111; border-color:var(--accent); font-weight:700; }
+  .badge.gone { background:#5b6478; }
+  .badge.promo { background:#7b3fe4; }
+  .badge.past { background:#5b6478; }
+  .warn { color:#f0b429; font-size:.75rem; margin-top:4px; }
+  .src { color:var(--muted); font-size:.75rem; margin-top:6px; display:inline-block; }
   footer { color:var(--muted); font-size:.8rem; text-align:center; padding:20px; }
   .empty { grid-column:1/-1; color:var(--muted); text-align:center; padding:40px; }
 </style>
@@ -31,8 +39,14 @@
 <body>
 <header>
   <h1>Red Bull Editions of the World</h1>
-  <p class="sub">Every edition we can find, country by country. Checked daily.</p>
+  <p class="sub">Every edition we can find, country by country, past and present. Checked daily. Tap a card for its source.</p>
 </header>
+<div class="tabs" id="tabs">
+  <button class="tab on" data-tab="now">On sale now</button>
+  <button class="tab" data-tab="past">Past &amp; seasonal</button>
+  <button class="tab" data-tab="promo">Promotional</button>
+  <button class="tab" data-tab="all">All</button>
+</div>
 <div class="controls">
   <input id="q" type="search" placeholder="Search flavor or edition…">
   <select id="country"><option value="">All countries</option></select>
@@ -49,38 +63,71 @@
   const NEW_DAYS = 14;
   const grid = document.getElementById('grid');
   const q = document.getElementById('q'), countrySel = document.getElementById('country'), sortSel = document.getElementById('sort');
-  let items = [];
+  let items = [], tab = 'now';
   const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-  const isNew = (d) => (Date.now() - new Date(d)) / 864e5 <= NEW_DAYS;
+  const isNew = (d) => d && (Date.now() - new Date(d)) / 864e5 <= NEW_DAYS;
+  const ascii = (s) => /^[\x00-\x7F]*$/.test(s || '');
+
+  // Scraped editions (on Red Bull's sites) and the hand-made archive share one card format.
+  function fromScraped(e, latest) {
+    const gone = e.last_seen < latest;
+    return {
+      group: gone ? 'past' : 'now', title: e.name, sub: ascii(e.name) ? '' : e.name_en, image: e.image,
+      countries: [e.country], link: e.url, date: e.first_seen,
+      meta: gone ? `📍 ${e.country} · listed ${e.first_seen} – ${e.last_seen}` : `📍 ${e.country} · since ${e.first_seen}`,
+      badge: gone ? ['No longer listed', 'gone'] : isNew(e.first_seen) ? ['NEW', ''] : null,
+      text: `${e.name} ${e.name_en || ''} ${e.slug} ${e.country}`,
+    };
+  }
+  function fromArchive(a) {
+    const promo = a.type === 'promotional';
+    return {
+      group: promo ? 'promo' : 'past', title: a.name, sub: a.flavor && a.flavor !== '-' ? a.flavor : '', image: a.image || '',
+      countries: a.countries, link: a.sources[0], date: String(a.years).match(/\d{4}/)?.[0] || '0000',
+      meta: `📍 ${a.countries.join(', ')} · ${a.years}`,
+      badge: promo ? ['Promo', 'promo'] : a.type === 'seasonal' ? ['Seasonal', 'past'] : ['Discontinued', 'past'],
+      warn: a.confidence !== 'confirmed' ? `⚠ ${a.confidence}` : '', notes: a.notes,
+      text: `${a.name} ${a.flavor} ${a.countries.join(' ')} ${a.years} ${a.notes}`,
+    };
+  }
 
   function render() {
     const term = q.value.trim().toLowerCase(), c = countrySel.value;
-    let list = items.filter((e) => (!c || e.country === c) &&
-      (!term || `${e.name} ${e.name_en || ''} ${e.slug} ${e.country}`.toLowerCase().includes(term)));
+    let list = items.filter((e) => (tab === 'all' || e.group === tab) &&
+      (!c || e.countries.some((x) => x.startsWith(c))) && (!term || e.text.toLowerCase().includes(term)));
     const s = sortSel.value;
-    list.sort((a, b) => s === 'name' ? a.name.localeCompare(b.name)
-      : s === 'country' ? a.country.localeCompare(b.country) || a.name.localeCompare(b.name)
-      : b.first_seen.localeCompare(a.first_seen) || a.name.localeCompare(b.name));
-    document.getElementById('stats').textContent =
-      `${list.length} of ${items.length} editions · ${new Set(items.map((e) => e.country)).size} countries`;
+    list.sort((a, b) => s === 'name' ? a.title.localeCompare(b.title)
+      : s === 'country' ? a.countries[0].localeCompare(b.countries[0]) || a.title.localeCompare(b.title)
+      : b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+    document.getElementById('stats').textContent = `${list.length} shown · ${items.length} editions in total`;
     grid.innerHTML = list.length ? list.map((e) => `
-      <a class="card" href="${esc(e.url)}" target="_blank" rel="noopener">
-        ${isNew(e.first_seen) ? '<span class="badge">NEW</span>' : ''}
-        ${e.image ? `<img loading="lazy" src="${esc(e.image)}" alt="${esc(e.name)}">` : '<div class="ph">🥫</div>'}
+      <a class="card" href="${esc(e.link)}" target="_blank" rel="noopener" ${e.notes ? `title="${esc(e.notes)}"` : ''}>
+        ${e.badge ? `<span class="badge ${e.badge[1]}">${esc(e.badge[0])}</span>` : ''}
+        ${e.image ? `<img loading="lazy" src="${esc(e.image)}" alt="${esc(e.title)}">` : '<div class="ph">🥫</div>'}
         <div class="body">
-          <div class="name">${esc(e.name)}</div>
-          ${e.name_en && !/^[\x00-\x7F]*$/.test(e.name) ? `<div class="meta">${esc(e.name_en)}</div>` : ''}
-          <div class="meta">📍 ${esc(e.country)} · since ${esc(e.first_seen)}</div>
+          <div class="name">${esc(e.title)}</div>
+          ${e.sub ? `<div class="meta">${esc(e.sub)}</div>` : ''}
+          <div class="meta">${esc(e.meta)}</div>
+          ${e.warn ? `<div class="warn">${esc(e.warn)}</div>` : ''}
         </div>
-      </a>`).join('') : '<div class="empty">No editions yet. The first daily run fills this in.</div>';
+      </a>`).join('') : '<div class="empty">Nothing here yet.</div>';
   }
 
-  fetch('editions.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : []).catch(() => []).then((data) => {
-    items = data;
-    [...new Set(items.map((e) => e.country))].sort().forEach((c) => countrySel.add(new Option(c, c)));
+  const get = (f) => fetch(f, { cache: 'no-store' }).then((r) => r.ok ? r.json() : []).catch(() => []);
+  Promise.all([get('editions.json'), get('archive.json')]).then(([scraped, archive]) => {
+    const latest = scraped.reduce((m, e) => (e.last_seen > m ? e.last_seen : m), '');
+    items = [...scraped.map((e) => fromScraped(e, latest)), ...archive.map(fromArchive)];
+    [...new Set(items.flatMap((e) => e.countries).filter((x) => x && !/^[?]|Various/.test(x)).map((x) => x.replace(/ \(.*\)$/, '')))]
+      .sort().forEach((c) => countrySel.add(new Option(c, c)));
     render();
   });
   [q, countrySel, sortSel].forEach((el) => el.addEventListener('input', render));
+  document.getElementById('tabs').addEventListener('click', (ev) => {
+    const b = ev.target.closest('.tab'); if (!b) return;
+    tab = b.dataset.tab;
+    document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('on', t === b));
+    render();
+  });
 </script>
 </body>
 </html>
