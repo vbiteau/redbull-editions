@@ -5,10 +5,22 @@ on:
 jobs:
   probe:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 20
       - run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
-      - run: node scraper/date-probe.js
+      - run: node scraper/launches.js
+      - name: Summary
+        run: |
+          node -e "
+          const d=require('./data/launches.json');
+          const byLoc={};d.forEach(x=>byLoc[x.locale]=(byLoc[x.locale]||0)+1);console.log('BY LOCALE',JSON.stringify(byLoc));
+          d.forEach(x=>console.log('ROW',x.published,'|',x.locale,'|',x.flavor||'-','|',x.available_from||'-','|',x.headline.slice(0,70)));
+          "
+      - uses: actions/upload-artifact@v4
+        with:
+          name: launches
+          path: data/launches.json
