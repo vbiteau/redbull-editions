@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "base": "https://www.redbull.com",
   "baseline": false,
   "locales": {
@@ -9,14 +9,547 @@
       "opened": 1,
       "via_browser": 1,
       "errors": []
+    },
+    "ca-en": {
+      "country": "Canada",
+      "products": 14,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "mx-es": {
+      "country": "Mexico",
+      "products": 4,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "br-pt": {
+      "country": "Brazil",
+      "products": 16,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "ar-es": {
+      "country": "Argentina",
+      "products": 7,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "cl-es": {
+      "country": "Chile",
+      "products": 11,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "co-es": {
+      "country": "Colombia",
+      "products": 5,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "gb-en": {
+      "country": "United Kingdom",
+      "products": 28,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "ie-en": {
+      "country": "Ireland",
+      "products": 12,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "de-de": {
+      "country": "Germany",
+      "products": 35,
+      "opened": 20,
+      "via_browser": 1,
+      "errors": []
+    },
+    "at-de": {
+      "country": "Austria",
+      "products": 29,
+      "opened": 15,
+      "via_browser": 0,
+      "errors": []
+    },
+    "ch-de": {
+      "country": "Switzerland",
+      "products": 14,
+      "opened": 1,
+      "via_browser": 0,
+      "errors": []
+    },
+    "fr-fr": {
+      "country": "France",
+      "products": 24,
+      "opened": 12,
+      "via_browser": 1,
+      "errors": []
+    },
+    "be-nl": {
+      "country": "Belgium",
+      "products": 18,
+      "opened": 1,
+      "via_browser": 1,
+      "errors": []
+    },
+    "nl-nl": {
+      "country": "Netherlands",
+      "products": 12,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "it-it": {
+      "country": "Italy",
+      "products": 11,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "es-es": {
+      "country": "Spain",
+      "products": 13,
+      "opened": 2,
+      "via_browser": 2,
+      "errors": []
+    },
+    "pt-pt": {
+      "country": "Portugal",
+      "products": 9,
+      "opened": 1,
+      "via_browser": 0,
+      "errors": []
+    },
+    "pl-pl": {
+      "country": "Poland",
+      "products": 18,
+      "opened": 1,
+      "via_browser": 1,
+      "errors": []
+    },
+    "cz-cs": {
+      "country": "Czech Republic",
+      "products": 10,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "sk-sk": {
+      "country": "Slovakia",
+      "products": 13,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "hu-hu": {
+      "country": "Hungary",
+      "products": 7,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "ro-ro": {
+      "country": "Romania",
+      "products": 12,
+      "opened": 4,
+      "via_browser": 0,
+      "errors": []
+    },
+    "gr-el": {
+      "country": "Greece",
+      "products": 8,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "tr-tr": {
+      "country": "Turkey",
+      "products": 11,
+      "opened": 1,
+      "via_browser": 1,
+      "errors": []
+    },
+    "se-sv": {
+      "country": "Sweden",
+      "products": 16,
+      "opened": 2,
+      "via_browser": 1,
+      "errors": []
+    },
+    "no-no": {
+      "country": "Norway",
+      "products": 13,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "dk-da": {
+      "country": "Denmark",
+      "products": 13,
+      "opened": 2,
+      "via_browser": 1,
+      "errors": []
+    },
+    "fi-fi": {
+      "country": "Finland",
+      "products": 15,
+      "opened": 2,
+      "via_browser": 0,
+      "errors": []
+    },
+    "ae-en": {
+      "country": "United Arab Emirates",
+      "products": 8,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "za-en": {
+      "country": "South Africa",
+      "products": 8,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "in-en": {
+      "country": "India",
+      "products": 5,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "jp-ja": {
+      "country": "Japan",
+      "products": 8,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "kr-ko": {
+      "country": "South Korea",
+      "products": 4,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "tw-zh": {
+      "country": "Taiwan",
+      "products": 7,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "my-en": {
+      "country": "Malaysia",
+      "products": 1,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "sg-en": {
+      "country": "Singapore",
+      "products": 4,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "ph-en": {
+      "country": "Philippines",
+      "products": 3,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "au-en": {
+      "country": "Australia",
+      "products": 13,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "nz-en": {
+      "country": "New Zealand",
+      "products": 9,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "al-sq": {
+      "country": "Albania",
+      "products": 7,
+      "opened": 7,
+      "via_browser": 0,
+      "errors": []
+    },
+    "az-az": {
+      "country": "Azerbaijan",
+      "products": 6,
+      "opened": 6,
+      "via_browser": 0,
+      "errors": []
+    },
+    "ba-bs": {
+      "country": "Bosnia & Herzegovina",
+      "products": 8,
+      "opened": 8,
+      "via_browser": 0,
+      "errors": []
+    },
+    "bg-bg": {
+      "country": "Bulgaria",
+      "products": 8,
+      "opened": 8,
+      "via_browser": 0,
+      "errors": []
+    },
+    "ee-et": {
+      "country": "Estonia",
+      "products": 12,
+      "opened": 12,
+      "via_browser": 0,
+      "errors": []
+    },
+    "eg-en": {
+      "country": "Egypt",
+      "products": 7,
+      "opened": 7,
+      "via_browser": 0,
+      "errors": []
+    },
+    "hk-zh": {
+      "country": "Hong Kong SAR China",
+      "products": 6,
+      "opened": 6,
+      "via_browser": 1,
+      "errors": []
+    },
+    "hr-hr": {
+      "country": "Croatia",
+      "products": 8,
+      "opened": 8,
+      "via_browser": 0,
+      "errors": []
+    },
+    "id-id": {
+      "country": "Indonesia",
+      "products": 1,
+      "opened": 1,
+      "via_browser": 0,
+      "errors": []
+    },
+    "ke-en": {
+      "country": "Kenya",
+      "products": 4,
+      "opened": 4,
+      "via_browser": 0,
+      "errors": []
+    },
+    "kw-en": {
+      "country": "Kuwait",
+      "products": 11,
+      "opened": 11,
+      "via_browser": 0,
+      "errors": []
+    },
+    "kz-kk": {
+      "country": "Kazakhstan",
+      "products": 6,
+      "opened": 6,
+      "via_browser": 0,
+      "errors": []
+    },
+    "lt-lt": {
+      "country": "Lithuania",
+      "products": 12,
+      "opened": 12,
+      "via_browser": 0,
+      "errors": []
+    },
+    "lv-lv": {
+      "country": "Latvia",
+      "products": 8,
+      "opened": 8,
+      "via_browser": 0,
+      "errors": []
+    },
+    "mk-mk": {
+      "country": "North Macedonia",
+      "products": 6,
+      "opened": 6,
+      "via_browser": 0,
+      "errors": []
+    },
+    "mu-fr": {
+      "country": "Mauritius",
+      "products": 3,
+      "opened": 3,
+      "via_browser": 0,
+      "errors": []
+    },
+    "na-en": {
+      "country": "Namibia",
+      "products": 5,
+      "opened": 5,
+      "via_browser": 0,
+      "errors": []
+    },
+    "ng-en": {
+      "country": "Nigeria",
+      "products": 3,
+      "opened": 3,
+      "via_browser": 0,
+      "errors": []
+    },
+    "pe-es": {
+      "country": "Peru",
+      "products": 5,
+      "opened": 0,
+      "via_browser": 0,
+      "errors": []
+    },
+    "pk-en": {
+      "country": "Pakistan",
+      "products": 3,
+      "opened": 3,
+      "via_browser": 0,
+      "errors": []
+    },
+    "qa-en": {
+      "country": "Qatar",
+      "products": 6,
+      "opened": 6,
+      "via_browser": 0,
+      "errors": []
+    },
+    "rs-sr": {
+      "country": "Serbia",
+      "products": 7,
+      "opened": 7,
+      "via_browser": 0,
+      "errors": []
+    },
+    "ru-ru": {
+      "country": "Russia",
+      "products": 9,
+      "opened": 9,
+      "via_browser": 0,
+      "errors": []
+    },
+    "si-sl": {
+      "country": "Slovenia",
+      "products": 10,
+      "opened": 10,
+      "via_browser": 0,
+      "errors": []
+    },
+    "tz-en": {
+      "country": "Tanzania",
+      "products": 1,
+      "opened": 1,
+      "via_browser": 0,
+      "errors": []
+    },
+    "ua-uk": {
+      "country": "Ukraine",
+      "products": 5,
+      "opened": 5,
+      "via_browser": 0,
+      "errors": []
+    },
+    "ug-en": {
+      "country": "Uganda",
+      "products": 1,
+      "opened": 1,
+      "via_browser": 0,
+      "errors": []
     }
   },
   "problems": [],
   "gaps": {
     "possible_upcoming": [
-      "United States: https://www.redbull.com/us-en/energydrink/products/red-bull-summer-edition"
+      "United States: https://www.redbull.com/us-en/energydrink/products/red-bull-summer-edition",
+      "Germany: https://www.redbull.com/de-de/energydrink/products/red-bull-peach-edition-sugarfree-zutaten",
+      "Belgium: https://www.redbull.com/be-nl/energydrink/products/red-bull-lilac-edition",
+      "Spain: https://www.redbull.com/es-es/energydrink/products/red-bull-cherry-edition-sugarfree",
+      "Spain: https://www.redbull.com/es-es/energydrink/products/red-bull-lila-edition-sugarfree",
+      "Poland: https://www.redbull.com/pl-pl/energydrink/products/red-bull-lilac-edition-sugarfree",
+      "Turkey: https://www.redbull.com/tr-tr/energydrink/products/red-bull-lilac-edition-sugarfree",
+      "Sweden: https://www.redbull.com/se-sv/energydrink/products/red-bull-lilac-edition",
+      "Denmark: https://www.redbull.com/dk-da/energydrink/products/red-bull-pistachio-edition",
+      "Hong Kong SAR China: https://www.redbull.com/hk-zh/energydrink/products/red-bull-lilac-edition"
     ],
-    "flavor_not_stated": [],
+    "flavor_not_stated": [
+      "Germany: Red Bull Energy Drink: Zutaten",
+      "Germany: Red Bull Zero: Zutaten",
+      "Germany: Red Bull Energy Drink Editions: Flüüügel für jeden Geschmack",
+      "Germany: Red Bull Winter Edition: Zutaten",
+      "Germany: Red Bull Energy Drink Editions: Flüüügel für jeden Geschmack",
+      "Germany: Sugarfree Energy Drinks: Flüüügel ohne Zucker – Red Bull",
+      "Germany: Red Bull Winter Edition Sugarfree: Zutaten",
+      "Germany: Red Bull Sugarfree: Zutaten",
+      "Germany: Sugarfree Energy Drinks: Flüüügel ohne Zucker – Red Bull",
+      "Germany: Red Bull Yellow Edition Sugarfree: Zutaten",
+      "Germany: Red Bull Green Edition: Zutaten",
+      "Germany: Red Bull Energy Drink Editions: Flüüügel für jeden Geschmack",
+      "Germany: Red Bull Blue Edition: Zutaten",
+      "Germany: Red Bull White Edition: Zutaten",
+      "Austria: Red Bull Energy Drink: Inhaltsstoffe",
+      "Austria: Red Bull Zero: Zutaten",
+      "Austria: Red Bull Sugarfree: Zutaten",
+      "Austria: Red Bull Winter Edition: Zutaten",
+      "Austria: Sugarfree Energy Drinks: Flüüügel ohne Zucker – Red Bull",
+      "Austria: Red Bull Winter Edition Sugarfree: Zutaten",
+      "Austria: Red Bull Yellow Edition: Zutaten",
+      "Austria: Red Bull Energy Drink Editions: Flüüügel für jeden Geschmack",
+      "Austria: Red Bull Green Edition: Zutaten",
+      "Austria: Red Bull White Edition: Zutaten",
+      "Austria: Red Bull Lilac Edition Sugarfree: Zutaten",
+      "France: Red Bull Energy Drink : ingrédients",
+      "France: Red Bull Sugarfree : ingrédients",
+      "France: Red Bull Zero : ingrédients",
+      "France: Red&nbsp;Bull Summer Edition : ingrédients",
+      "France: Red Bull Winter Edition : ingrédients",
+      "France: Red Bull Red Edition : ingrédients",
+      "France: Red Bull White Edition : ingrédients",
+      "France: Red Bull Blue Edition : ingrédients",
+      "France: Red Bull Winter Edition Sugarfree : ingrédients",
+      "Denmark: Red Bull Editions: Viiinger til enhver smag",
+      "Albania: Red Bull Green Edition: Fruti i Dragoit",
+      "Albania: Red Bull Red Edition: Shalqi",
+      "Azerbaijan: Red Bull Blue Edition: Albalı və Meşə meyvələri – Enerji İçkisi",
+      "Azerbaijan: Red Bull Red Edition: Qarpız – Enerji İçkisi",
+      "Bosnia & Herzegovina: Red Bull Summer Edition: Citrus",
+      "Bosnia & Herzegovina: Red Bull Green Edition: Pitaja",
+      "Bosnia & Herzegovina: Red Bull Red Edition: Lubenica",
+      "Bulgaria: Red Bull Yellow Edition: Tропически плодове – Енергийна напитка",
+      "Bulgaria: Red Bull Red Edition: Диня – Енергийна напитка",
+      "Kazakhstan: Red Bull Winter Edition: Ледяная ваниль с ягодами – Red Bull",
+      "Lithuania: Red Bull RED EDITION: arbūzai – energinis gėrimas",
+      "Lithuania: Red Bull BLUE EDITION: mėlynės – energinis gėrimas",
+      "Latvia: Red Bull Winter Edition: Pistācijas & Ogas – Enerģijas Dzēriens",
+      "North Macedonia: Red Bull Red Edition: Лубеница",
+      "Pakistan: The Original Red Bull: Red Bull Stimulant Drink",
+      "Serbia: Red Bull Winter Edition: Pistać-bobice",
+      "Serbia: Red Bull Red Edition: Lubenica",
+      "Russia: The Red Bull Summer Edition со вкусом лайма судачи",
+      "Russia: The Red Bull Blue Edition со вкусом черники",
+      "Russia: Энергетический напиток Red Bull",
+      "Russia: The Red Bull Red Edition со вкусом арбуза",
+      "Slovenia: Red Bull Blue Edition: borovnica",
+      "Slovenia: Red Bull Yellow Edition: tropsko sadje",
+      "Slovenia: Red Bull Red Edition: lubenica",
+      "Ukraine: Red Bull Yellow Edition: Тропічні фрукти – Енергетичний напій",
+      "Ukraine: Red Bull Red Edition: Кавун – Енергетичний напій"
+    ],
     "no_image": [
       "Portugal: Red Bull Açai Edition Sugarfree: Aaasas sem açúcar",
       "Romania: Red Bull Iarnă: Fistic și Fructe de Pădure – Băutură Energizantă",
@@ -24,10 +557,107 @@
       "Romania: Red Bull Fructe de Pădure fără zahăr: aromă savuroasă de fructe de padure.",
       "Sweden: Red Bull Winter Edition Sugarfree: Pistage-Bärsmak",
       "Finland: Red Bull Winter Edition: Pistachio & Berries – Energiajuoma",
-      "Finland: Red Bull Winter Edition Sugarfree: Pistachio & Berries – Energiajuoma"
+      "Finland: Red Bull Winter Edition Sugarfree: Pistachio & Berries – Energiajuoma",
+      "Germany: Red Bull Energy Drink Editions: Flüüügel für jeden Geschmack",
+      "Germany: Sugarfree Energy Drinks: Flüüügel ohne Zucker – Red Bull",
+      "Germany: Red Bull Sugarfree: Zutaten",
+      "Germany: Sugarfree Energy Drinks: Flüüügel ohne Zucker – Red Bull",
+      "Germany: Red Bull Energy Drink Editions: Flüüügel für jeden Geschmack",
+      "Austria: Red Bull Sugarfree: Zutaten",
+      "Austria: Sugarfree Energy Drinks: Flüüügel ohne Zucker – Red Bull",
+      "Austria: Red Bull Energy Drink Editions: Flüüügel für jeden Geschmack",
+      "France: Red Bull Sugarfree : ingrédients",
+      "France: Red&nbsp;Bull Summer Edition : ingrédients",
+      "Lithuania: Red Bull YELLOW EDITION: SUDACHI LIME – Energinis gėrimas",
+      "Mauritius: Red Bull",
+      "Tanzania: The Original Red Bull: Red Bull"
     ],
-    "new_flavors": []
+    "new_flavors": [
+      "Energy Drink Zutaten (flavor not stated)",
+      "Zero Zutaten (flavor not stated)",
+      "Yellow Edition Zutaten (flavor not stated)",
+      "Winter Edition Zutaten (flavor not stated)",
+      "Spring Edition Zutaten (flavor not stated)",
+      "Spring Edition Sugarfree Zutaten (flavor not stated) Sugarfree",
+      "Winter Edition Sugarfree Zutaten (flavor not stated) Sugarfree",
+      "Sugarfree Zutaten (flavor not stated) Sugarfree",
+      "Cherry Sugarfree",
+      "Summer Edition Sugarfree Zutaten (flavor not stated) Sugarfree",
+      "Yellow Edition Sugarfree Zutaten (flavor not stated) Sugarfree",
+      "Green Edition Zutaten (flavor not stated)",
+      "Summer Edition Zutaten (flavor not stated)",
+      "Blue Edition Zutaten (flavor not stated)",
+      "White Edition Zutaten (flavor not stated)",
+      "Lilac Edition Sugarfree Zutaten (flavor not stated) Sugarfree",
+      "Energy Drink Composition (flavor not stated)",
+      "Sugarfree Composition (flavor not stated) Sugarfree",
+      "Zero Composition (flavor not stated)",
+      "Summer Edition Ingredients Composition (flavor not stated)",
+      "Winter Edition Composition (flavor not stated)",
+      "Red Edition Composition (flavor not stated)",
+      "White Edition Composition (flavor not stated)",
+      "Blue Edition Composition (flavor not stated)",
+      "Winter Edition Sugarfree Composition (flavor not stated) Sugarfree",
+      "White Edition (flavor not stated) Sugarfree",
+      "Green Edition (flavor not stated)",
+      "Red Edition (flavor not stated)",
+      "Blue Edition (flavor not stated)",
+      "Yellow Edition (flavor not stated)",
+      "Apple",
+      "Winter Edition (flavor not stated)",
+      "Stimulant Drink (flavor not stated)"
+    ]
   },
-  "opened_pages": 1,
-  "new": []
+  "opened_pages": 228,
+  "new": [
+    "https://www.redbull.com/de-de/energydrink/products/red-bull-energy-drink-zutaten",
+    "https://www.redbull.com/de-de/energydrink/products/red-bull-zero-zutaten",
+    "https://www.redbull.com/de-de/energydrink/products/red-bull-yellow-edition-zutaten",
+    "https://www.redbull.com/de-de/energydrink/products/red-bull-winter-edition-zutaten",
+    "https://www.redbull.com/de-de/energydrink/products/red-bull-spring-edition-zutaten",
+    "https://www.redbull.com/de-de/energydrink/products/red-bull-spring-edition-sugarfree-zutaten",
+    "https://www.redbull.com/de-de/energydrink/products/red-bull-winter-edition-sugarfree-zutaten",
+    "https://www.redbull.com/de-de/energydrink/products/red-bull-glacier-edition-zutaten",
+    "https://www.redbull.com/de-de/energydrink/products/red-bull-peach-edition-zutaten",
+    "https://www.redbull.com/de-de/energydrink/products/red-bull-sugarfree-zutaten",
+    "https://www.redbull.com/de-de/energydrink/products/red-bull-cherry-edition-sugarfree-zutaten",
+    "https://www.redbull.com/de-de/energydrink/products/red-bull-summer-edition-sugarfree-zutaten",
+    "https://www.redbull.com/de-de/energydrink/products/red-bull-yellow-edition-sugarfree-zutaten",
+    "https://www.redbull.com/de-de/energydrink/products/red-bull-sea-blue-edition-zutaten",
+    "https://www.redbull.com/de-de/energydrink/products/red-bull-apricot-edition-zutaten",
+    "https://www.redbull.com/de-de/energydrink/products/red-bull-green-edition-zutaten",
+    "https://www.redbull.com/de-de/energydrink/products/red-bull-summer-edition-zutaten",
+    "https://www.redbull.com/de-de/energydrink/products/red-bull-blue-edition-zutaten",
+    "https://www.redbull.com/de-de/energydrink/products/red-bull-white-edition-zutaten",
+    "https://www.redbull.com/at-de/energydrink/products/red-bull-energy-drink-zutaten",
+    "https://www.redbull.com/at-de/energydrink/products/red-bull-zero-zutaten",
+    "https://www.redbull.com/at-de/energydrink/products/red-bull-sugarfree-zutaten",
+    "https://www.redbull.com/at-de/energydrink/products/red-bull-winter-edition-zutaten",
+    "https://www.redbull.com/at-de/energydrink/products/red-bull-summer-edition-sugarfree-zutaten",
+    "https://www.redbull.com/at-de/energydrink/products/red-bull-winter-edition-sugarfree-zutaten",
+    "https://www.redbull.com/at-de/energydrink/products/red-bull-cherry-edition-sugarfree-zutaten",
+    "https://www.redbull.com/at-de/energydrink/products/red-bull-yellow-edition-zutaten",
+    "https://www.redbull.com/at-de/energydrink/products/red-bull-summer-edition-zutaten",
+    "https://www.redbull.com/at-de/energydrink/products/red-bull-ice-edition-zutaten",
+    "https://www.redbull.com/at-de/energydrink/products/red-bull-sea-blue-edition-zutaten",
+    "https://www.redbull.com/at-de/energydrink/products/red-bull-apricot-edition-zutaten",
+    "https://www.redbull.com/at-de/energydrink/products/red-bull-green-edition-zutaten",
+    "https://www.redbull.com/at-de/energydrink/products/red-bull-white-edition-zutaten",
+    "https://www.redbull.com/at-de/energydrink/products/red-bull-lilac-edition-sugarfree-zutaten",
+    "https://www.redbull.com/ch-de/energydrink/products/red-bull-glacier-edition-zutaten",
+    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-energy-drink-composition",
+    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-sugarfree-composition",
+    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-zero-composition",
+    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-peach-edition-composition",
+    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-summer-edition-ingredients-composition",
+    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-winter-edition-composition",
+    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-sea-blue-edition-composition",
+    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-apricot-edition-composition",
+    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-red-edition-composition",
+    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-white-edition-composition",
+    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-blue-edition-composition",
+    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-winter-edition-sugarfree-composition",
+    "https://www.redbull.com/ro-ro/energydrink/products/red-bull-tropical",
+    "https://www.redbull.com/dk-da/energydrink/products/red-bull-white-edition-sugarfree"
+  ]
 }
