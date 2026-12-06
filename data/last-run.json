@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "base": "https://www.redbull.com",
   "baseline": false,
   "locales": {
@@ -69,29 +69,29 @@
     "de-de": {
       "country": "Germany",
       "products": 35,
-      "opened": 20,
+      "opened": 1,
       "via_browser": 1,
       "errors": []
     },
     "at-de": {
       "country": "Austria",
       "products": 29,
-      "opened": 15,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "ch-de": {
       "country": "Switzerland",
       "products": 14,
-      "opened": 1,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "fr-fr": {
       "country": "France",
       "products": 24,
-      "opened": 12,
-      "via_browser": 1,
+      "opened": 0,
+      "via_browser": 0,
       "errors": []
     },
     "be-nl": {
@@ -125,7 +125,7 @@
     "pt-pt": {
       "country": "Portugal",
       "products": 9,
-      "opened": 1,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
@@ -160,7 +160,7 @@
     "ro-ro": {
       "country": "Romania",
       "products": 12,
-      "opened": 4,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
@@ -181,7 +181,7 @@
     "se-sv": {
       "country": "Sweden",
       "products": 16,
-      "opened": 2,
+      "opened": 1,
       "via_browser": 1,
       "errors": []
     },
@@ -195,14 +195,14 @@
     "dk-da": {
       "country": "Denmark",
       "products": 13,
-      "opened": 2,
+      "opened": 1,
       "via_browser": 1,
       "errors": []
     },
     "fi-fi": {
       "country": "Finland",
       "products": 15,
-      "opened": 2,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
@@ -286,126 +286,126 @@
     "al-sq": {
       "country": "Albania",
       "products": 7,
-      "opened": 7,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "az-az": {
       "country": "Azerbaijan",
       "products": 6,
-      "opened": 6,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "ba-bs": {
       "country": "Bosnia & Herzegovina",
       "products": 8,
-      "opened": 8,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "bg-bg": {
       "country": "Bulgaria",
       "products": 8,
-      "opened": 8,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "ee-et": {
       "country": "Estonia",
       "products": 12,
-      "opened": 12,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "eg-en": {
       "country": "Egypt",
       "products": 7,
-      "opened": 7,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "hk-zh": {
       "country": "Hong Kong SAR China",
       "products": 6,
-      "opened": 6,
+      "opened": 1,
       "via_browser": 1,
       "errors": []
     },
     "hr-hr": {
       "country": "Croatia",
       "products": 8,
-      "opened": 8,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "id-id": {
       "country": "Indonesia",
       "products": 1,
-      "opened": 1,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "ke-en": {
       "country": "Kenya",
       "products": 4,
-      "opened": 4,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "kw-en": {
       "country": "Kuwait",
       "products": 11,
-      "opened": 11,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "kz-kk": {
       "country": "Kazakhstan",
       "products": 6,
-      "opened": 6,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "lt-lt": {
       "country": "Lithuania",
       "products": 12,
-      "opened": 12,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "lv-lv": {
       "country": "Latvia",
       "products": 8,
-      "opened": 8,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "mk-mk": {
       "country": "North Macedonia",
       "products": 6,
-      "opened": 6,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "mu-fr": {
       "country": "Mauritius",
       "products": 3,
-      "opened": 3,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "na-en": {
       "country": "Namibia",
       "products": 5,
-      "opened": 5,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "ng-en": {
       "country": "Nigeria",
       "products": 3,
-      "opened": 3,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
@@ -419,56 +419,56 @@
     "pk-en": {
       "country": "Pakistan",
       "products": 3,
-      "opened": 3,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "qa-en": {
       "country": "Qatar",
       "products": 6,
-      "opened": 6,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "rs-sr": {
       "country": "Serbia",
       "products": 7,
-      "opened": 7,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "ru-ru": {
       "country": "Russia",
       "products": 9,
-      "opened": 9,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "si-sl": {
       "country": "Slovenia",
       "products": 10,
-      "opened": 10,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "tz-en": {
       "country": "Tanzania",
       "products": 1,
-      "opened": 1,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "ua-uk": {
       "country": "Ukraine",
       "products": 5,
-      "opened": 5,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "ug-en": {
       "country": "Uganda",
       "products": 1,
-      "opened": 1,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     }
@@ -572,92 +572,8 @@
       "Mauritius: Red Bull",
       "Tanzania: The Original Red Bull: Red Bull"
     ],
-    "new_flavors": [
-      "Energy Drink Zutaten (flavor not stated)",
-      "Zero Zutaten (flavor not stated)",
-      "Yellow Edition Zutaten (flavor not stated)",
-      "Winter Edition Zutaten (flavor not stated)",
-      "Spring Edition Zutaten (flavor not stated)",
-      "Spring Edition Sugarfree Zutaten (flavor not stated) Sugarfree",
-      "Winter Edition Sugarfree Zutaten (flavor not stated) Sugarfree",
-      "Sugarfree Zutaten (flavor not stated) Sugarfree",
-      "Cherry Sugarfree",
-      "Summer Edition Sugarfree Zutaten (flavor not stated) Sugarfree",
-      "Yellow Edition Sugarfree Zutaten (flavor not stated) Sugarfree",
-      "Green Edition Zutaten (flavor not stated)",
-      "Summer Edition Zutaten (flavor not stated)",
-      "Blue Edition Zutaten (flavor not stated)",
-      "White Edition Zutaten (flavor not stated)",
-      "Lilac Edition Sugarfree Zutaten (flavor not stated) Sugarfree",
-      "Energy Drink Composition (flavor not stated)",
-      "Sugarfree Composition (flavor not stated) Sugarfree",
-      "Zero Composition (flavor not stated)",
-      "Summer Edition Ingredients Composition (flavor not stated)",
-      "Winter Edition Composition (flavor not stated)",
-      "Red Edition Composition (flavor not stated)",
-      "White Edition Composition (flavor not stated)",
-      "Blue Edition Composition (flavor not stated)",
-      "Winter Edition Sugarfree Composition (flavor not stated) Sugarfree",
-      "White Edition (flavor not stated) Sugarfree",
-      "Green Edition (flavor not stated)",
-      "Red Edition (flavor not stated)",
-      "Blue Edition (flavor not stated)",
-      "Yellow Edition (flavor not stated)",
-      "Apple",
-      "Winter Edition (flavor not stated)",
-      "Stimulant Drink (flavor not stated)"
-    ]
+    "new_flavors": []
   },
-  "opened_pages": 228,
-  "new": [
-    "https://www.redbull.com/de-de/energydrink/products/red-bull-energy-drink-zutaten",
-    "https://www.redbull.com/de-de/energydrink/products/red-bull-zero-zutaten",
-    "https://www.redbull.com/de-de/energydrink/products/red-bull-yellow-edition-zutaten",
-    "https://www.redbull.com/de-de/energydrink/products/red-bull-winter-edition-zutaten",
-    "https://www.redbull.com/de-de/energydrink/products/red-bull-spring-edition-zutaten",
-    "https://www.redbull.com/de-de/energydrink/products/red-bull-spring-edition-sugarfree-zutaten",
-    "https://www.redbull.com/de-de/energydrink/products/red-bull-winter-edition-sugarfree-zutaten",
-    "https://www.redbull.com/de-de/energydrink/products/red-bull-glacier-edition-zutaten",
-    "https://www.redbull.com/de-de/energydrink/products/red-bull-peach-edition-zutaten",
-    "https://www.redbull.com/de-de/energydrink/products/red-bull-sugarfree-zutaten",
-    "https://www.redbull.com/de-de/energydrink/products/red-bull-cherry-edition-sugarfree-zutaten",
-    "https://www.redbull.com/de-de/energydrink/products/red-bull-summer-edition-sugarfree-zutaten",
-    "https://www.redbull.com/de-de/energydrink/products/red-bull-yellow-edition-sugarfree-zutaten",
-    "https://www.redbull.com/de-de/energydrink/products/red-bull-sea-blue-edition-zutaten",
-    "https://www.redbull.com/de-de/energydrink/products/red-bull-apricot-edition-zutaten",
-    "https://www.redbull.com/de-de/energydrink/products/red-bull-green-edition-zutaten",
-    "https://www.redbull.com/de-de/energydrink/products/red-bull-summer-edition-zutaten",
-    "https://www.redbull.com/de-de/energydrink/products/red-bull-blue-edition-zutaten",
-    "https://www.redbull.com/de-de/energydrink/products/red-bull-white-edition-zutaten",
-    "https://www.redbull.com/at-de/energydrink/products/red-bull-energy-drink-zutaten",
-    "https://www.redbull.com/at-de/energydrink/products/red-bull-zero-zutaten",
-    "https://www.redbull.com/at-de/energydrink/products/red-bull-sugarfree-zutaten",
-    "https://www.redbull.com/at-de/energydrink/products/red-bull-winter-edition-zutaten",
-    "https://www.redbull.com/at-de/energydrink/products/red-bull-summer-edition-sugarfree-zutaten",
-    "https://www.redbull.com/at-de/energydrink/products/red-bull-winter-edition-sugarfree-zutaten",
-    "https://www.redbull.com/at-de/energydrink/products/red-bull-cherry-edition-sugarfree-zutaten",
-    "https://www.redbull.com/at-de/energydrink/products/red-bull-yellow-edition-zutaten",
-    "https://www.redbull.com/at-de/energydrink/products/red-bull-summer-edition-zutaten",
-    "https://www.redbull.com/at-de/energydrink/products/red-bull-ice-edition-zutaten",
-    "https://www.redbull.com/at-de/energydrink/products/red-bull-sea-blue-edition-zutaten",
-    "https://www.redbull.com/at-de/energydrink/products/red-bull-apricot-edition-zutaten",
-    "https://www.redbull.com/at-de/energydrink/products/red-bull-green-edition-zutaten",
-    "https://www.redbull.com/at-de/energydrink/products/red-bull-white-edition-zutaten",
-    "https://www.redbull.com/at-de/energydrink/products/red-bull-lilac-edition-sugarfree-zutaten",
-    "https://www.redbull.com/ch-de/energydrink/products/red-bull-glacier-edition-zutaten",
-    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-energy-drink-composition",
-    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-sugarfree-composition",
-    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-zero-composition",
-    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-peach-edition-composition",
-    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-summer-edition-ingredients-composition",
-    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-winter-edition-composition",
-    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-sea-blue-edition-composition",
-    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-apricot-edition-composition",
-    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-red-edition-composition",
-    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-white-edition-composition",
-    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-blue-edition-composition",
-    "https://www.redbull.com/fr-fr/energydrink/products/red-bull-winter-edition-sugarfree-composition",
-    "https://www.redbull.com/ro-ro/energydrink/products/red-bull-tropical",
-    "https://www.redbull.com/dk-da/energydrink/products/red-bull-white-edition-sugarfree"
-  ]
+  "opened_pages": 10,
+  "new": []
 }
