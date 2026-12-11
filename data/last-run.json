@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-11",
   "base": "https://www.redbull.com",
   "baseline": false,
   "locales": {
@@ -439,8 +439,8 @@
     },
     "ru-ru": {
       "country": "Russia",
-      "products": 9,
-      "opened": 0,
+      "products": 10,
+      "opened": 3,
       "via_browser": 0,
       "errors": []
     },
@@ -548,7 +548,8 @@
       "Slovenia: Red Bull Yellow Edition: tropsko sadje",
       "Slovenia: Red Bull Red Edition: lubenica",
       "Ukraine: Red Bull Yellow Edition: Тропічні фрукти – Енергетичний напій",
-      "Ukraine: Red Bull Red Edition: Кавун – Енергетичний напій"
+      "Ukraine: Red Bull Red Edition: Кавун – Енергетичний напій",
+      "Russia: The Red Bull Yellow Edition со вкусом лайма судачи"
     ],
     "no_image": [
       "Portugal: Red Bull Açai Edition Sugarfree: Aaasas sem açúcar",
@@ -574,6 +575,8 @@
     ],
     "new_flavors": []
   },
-  "opened_pages": 10,
-  "new": []
+  "opened_pages": 13,
+  "new": [
+    "https://www.redbull.com/ru-ru/energydrink/products/red-bull-yellow-edition"
+  ]
 }
