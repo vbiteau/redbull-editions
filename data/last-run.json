@@ -1,479 +1,171 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-15",
   "base": "https://www.redbull.com",
   "baseline": false,
   "locales": {
     "us-en": {
-      "country": "United States",
-      "products": 20,
-      "opened": 1,
-      "via_browser": 1,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "ca-en": {
-      "country": "Canada",
-      "products": 14,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "mx-es": {
-      "country": "Mexico",
-      "products": 4,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "br-pt": {
-      "country": "Brazil",
-      "products": 16,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "ar-es": {
-      "country": "Argentina",
-      "products": 7,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "cl-es": {
-      "country": "Chile",
-      "products": 11,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "co-es": {
-      "country": "Colombia",
-      "products": 5,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "gb-en": {
-      "country": "United Kingdom",
-      "products": 28,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "ie-en": {
-      "country": "Ireland",
-      "products": 12,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "de-de": {
-      "country": "Germany",
-      "products": 35,
-      "opened": 1,
-      "via_browser": 1,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "at-de": {
-      "country": "Austria",
-      "products": 29,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "ch-de": {
-      "country": "Switzerland",
-      "products": 14,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "fr-fr": {
-      "country": "France",
-      "products": 24,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "be-nl": {
-      "country": "Belgium",
-      "products": 18,
-      "opened": 1,
-      "via_browser": 1,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "nl-nl": {
-      "country": "Netherlands",
-      "products": 12,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "it-it": {
-      "country": "Italy",
-      "products": 11,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "es-es": {
-      "country": "Spain",
-      "products": 13,
-      "opened": 2,
-      "via_browser": 2,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "pt-pt": {
-      "country": "Portugal",
-      "products": 9,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "pl-pl": {
-      "country": "Poland",
-      "products": 18,
-      "opened": 1,
-      "via_browser": 1,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "cz-cs": {
-      "country": "Czech Republic",
-      "products": 10,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "sk-sk": {
-      "country": "Slovakia",
-      "products": 13,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "hu-hu": {
-      "country": "Hungary",
-      "products": 7,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "ro-ro": {
-      "country": "Romania",
-      "products": 12,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "gr-el": {
-      "country": "Greece",
-      "products": 8,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "tr-tr": {
-      "country": "Turkey",
-      "products": 11,
-      "opened": 1,
-      "via_browser": 1,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "se-sv": {
-      "country": "Sweden",
-      "products": 16,
-      "opened": 1,
-      "via_browser": 1,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "no-no": {
-      "country": "Norway",
-      "products": 13,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "dk-da": {
-      "country": "Denmark",
-      "products": 13,
-      "opened": 1,
-      "via_browser": 1,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "fi-fi": {
-      "country": "Finland",
-      "products": 15,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "ae-en": {
-      "country": "United Arab Emirates",
-      "products": 8,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "za-en": {
-      "country": "South Africa",
-      "products": 8,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "in-en": {
-      "country": "India",
-      "products": 5,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "jp-ja": {
-      "country": "Japan",
-      "products": 8,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "kr-ko": {
-      "country": "South Korea",
-      "products": 4,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "tw-zh": {
-      "country": "Taiwan",
-      "products": 7,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "my-en": {
-      "country": "Malaysia",
-      "products": 1,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "sg-en": {
-      "country": "Singapore",
-      "products": 4,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "ph-en": {
-      "country": "Philippines",
-      "products": 3,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "au-en": {
-      "country": "Australia",
-      "products": 13,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     },
     "nz-en": {
-      "country": "New Zealand",
-      "products": 9,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "al-sq": {
-      "country": "Albania",
-      "products": 7,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "az-az": {
-      "country": "Azerbaijan",
-      "products": 6,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "ba-bs": {
-      "country": "Bosnia & Herzegovina",
-      "products": 8,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "bg-bg": {
-      "country": "Bulgaria",
-      "products": 8,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "ee-et": {
-      "country": "Estonia",
-      "products": 12,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "eg-en": {
-      "country": "Egypt",
-      "products": 7,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "hk-zh": {
-      "country": "Hong Kong SAR China",
-      "products": 6,
-      "opened": 1,
-      "via_browser": 1,
-      "errors": []
-    },
-    "hr-hr": {
-      "country": "Croatia",
-      "products": 8,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "id-id": {
-      "country": "Indonesia",
-      "products": 1,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "ke-en": {
-      "country": "Kenya",
-      "products": 4,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "kw-en": {
-      "country": "Kuwait",
-      "products": 11,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "kz-kk": {
-      "country": "Kazakhstan",
-      "products": 6,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "lt-lt": {
-      "country": "Lithuania",
-      "products": 12,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "lv-lv": {
-      "country": "Latvia",
-      "products": 8,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "mk-mk": {
-      "country": "North Macedonia",
-      "products": 6,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "mu-fr": {
-      "country": "Mauritius",
-      "products": 3,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "na-en": {
-      "country": "Namibia",
-      "products": 5,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "ng-en": {
-      "country": "Nigeria",
-      "products": 3,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "pe-es": {
-      "country": "Peru",
-      "products": 5,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "pk-en": {
-      "country": "Pakistan",
-      "products": 3,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "qa-en": {
-      "country": "Qatar",
-      "products": 6,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "rs-sr": {
-      "country": "Serbia",
-      "products": 7,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "ru-ru": {
-      "country": "Russia",
-      "products": 10,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "si-sl": {
-      "country": "Slovenia",
-      "products": 10,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "tz-en": {
-      "country": "Tanzania",
-      "products": 1,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "ua-uk": {
-      "country": "Ukraine",
-      "products": 5,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
-    },
-    "ug-en": {
-      "country": "Uganda",
-      "products": 1,
-      "opened": 0,
-      "via_browser": 0,
-      "errors": []
+      "skipped": "sitemap could not be downloaded"
     }
   },
-  "problems": [],
+  "problems": [
+    "United States (us-en): sitemap could not be downloaded; kept yesterday's data",
+    "Canada (ca-en): sitemap could not be downloaded; kept yesterday's data",
+    "Mexico (mx-es): sitemap could not be downloaded; kept yesterday's data",
+    "Brazil (br-pt): sitemap could not be downloaded; kept yesterday's data",
+    "Argentina (ar-es): sitemap could not be downloaded; kept yesterday's data",
+    "Chile (cl-es): sitemap could not be downloaded; kept yesterday's data",
+    "Colombia (co-es): sitemap could not be downloaded; kept yesterday's data",
+    "United Kingdom (gb-en): sitemap could not be downloaded; kept yesterday's data",
+    "Ireland (ie-en): sitemap could not be downloaded; kept yesterday's data",
+    "Germany (de-de): sitemap could not be downloaded; kept yesterday's data",
+    "Austria (at-de): sitemap could not be downloaded; kept yesterday's data",
+    "Switzerland (ch-de): sitemap could not be downloaded; kept yesterday's data",
+    "France (fr-fr): sitemap could not be downloaded; kept yesterday's data",
+    "Belgium (be-nl): sitemap could not be downloaded; kept yesterday's data",
+    "Netherlands (nl-nl): sitemap could not be downloaded; kept yesterday's data",
+    "Italy (it-it): sitemap could not be downloaded; kept yesterday's data",
+    "Spain (es-es): sitemap could not be downloaded; kept yesterday's data",
+    "Portugal (pt-pt): sitemap could not be downloaded; kept yesterday's data",
+    "Poland (pl-pl): sitemap could not be downloaded; kept yesterday's data",
+    "Czech Republic (cz-cs): sitemap could not be downloaded; kept yesterday's data",
+    "Slovakia (sk-sk): sitemap could not be downloaded; kept yesterday's data",
+    "Hungary (hu-hu): sitemap could not be downloaded; kept yesterday's data",
+    "Romania (ro-ro): sitemap could not be downloaded; kept yesterday's data",
+    "Greece (gr-el): sitemap could not be downloaded; kept yesterday's data",
+    "Turkey (tr-tr): sitemap could not be downloaded; kept yesterday's data",
+    "Sweden (se-sv): sitemap could not be downloaded; kept yesterday's data",
+    "Norway (no-no): sitemap could not be downloaded; kept yesterday's data",
+    "Denmark (dk-da): sitemap could not be downloaded; kept yesterday's data",
+    "Finland (fi-fi): sitemap could not be downloaded; kept yesterday's data",
+    "United Arab Emirates (ae-en): sitemap could not be downloaded; kept yesterday's data",
+    "South Africa (za-en): sitemap could not be downloaded; kept yesterday's data",
+    "India (in-en): sitemap could not be downloaded; kept yesterday's data",
+    "Japan (jp-ja): sitemap could not be downloaded; kept yesterday's data",
+    "South Korea (kr-ko): sitemap could not be downloaded; kept yesterday's data",
+    "Taiwan (tw-zh): sitemap could not be downloaded; kept yesterday's data",
+    "Malaysia (my-en): sitemap could not be downloaded; kept yesterday's data",
+    "Singapore (sg-en): sitemap could not be downloaded; kept yesterday's data",
+    "Philippines (ph-en): sitemap could not be downloaded; kept yesterday's data",
+    "Australia (au-en): sitemap could not be downloaded; kept yesterday's data",
+    "New Zealand (nz-en): sitemap could not be downloaded; kept yesterday's data"
+  ],
   "gaps": {
     "possible_upcoming": [
       "United States: https://www.redbull.com/us-en/energydrink/products/red-bull-summer-edition",
@@ -575,6 +267,6 @@
     ],
     "new_flavors": []
   },
-  "opened_pages": 10,
+  "opened_pages": 0,
   "new": []
 }
