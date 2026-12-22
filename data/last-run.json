@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "base": "https://www.redbull.com",
   "baseline": false,
   "locales": {
@@ -69,14 +69,14 @@
     "de-de": {
       "country": "Germany",
       "products": 35,
-      "opened": 6,
+      "opened": 1,
       "via_browser": 1,
       "errors": []
     },
     "at-de": {
       "country": "Austria",
       "products": 29,
-      "opened": 3,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
@@ -90,8 +90,8 @@
     "fr-fr": {
       "country": "France",
       "products": 24,
-      "opened": 2,
-      "via_browser": 1,
+      "opened": 0,
+      "via_browser": 0,
       "errors": []
     },
     "be-nl": {
@@ -111,21 +111,21 @@
     "it-it": {
       "country": "Italy",
       "products": 11,
-      "opened": 1,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "es-es": {
       "country": "Spain",
       "products": 13,
-      "opened": 5,
+      "opened": 2,
       "via_browser": 2,
       "errors": []
     },
     "pt-pt": {
       "country": "Portugal",
       "products": 9,
-      "opened": 2,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
@@ -146,7 +146,7 @@
     "sk-sk": {
       "country": "Slovakia",
       "products": 13,
-      "opened": 2,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
@@ -160,7 +160,7 @@
     "ro-ro": {
       "country": "Romania",
       "products": 12,
-      "opened": 3,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
@@ -181,7 +181,7 @@
     "se-sv": {
       "country": "Sweden",
       "products": 15,
-      "opened": 2,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
@@ -202,7 +202,7 @@
     "fi-fi": {
       "country": "Finland",
       "products": 15,
-      "opened": 2,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
@@ -216,14 +216,14 @@
     "za-en": {
       "country": "South Africa",
       "products": 8,
-      "opened": 4,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "in-en": {
       "country": "India",
       "products": 5,
-      "opened": 5,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
@@ -286,7 +286,7 @@
     "al-sq": {
       "country": "Albania",
       "products": 7,
-      "opened": 3,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
@@ -314,7 +314,7 @@
     "cy-el": {
       "country": "Cyprus",
       "products": 7,
-      "opened": 7,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
@@ -328,21 +328,21 @@
     "eg-en": {
       "country": "Egypt",
       "products": 7,
-      "opened": 1,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "ge-ka": {
       "country": "Georgia",
       "products": 4,
-      "opened": 4,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "gh-en": {
       "country": "Ghana",
       "products": 2,
-      "opened": 2,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
@@ -370,14 +370,14 @@
     "is-is": {
       "country": "Iceland",
       "products": 8,
-      "opened": 8,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "ke-en": {
       "country": "Kenya",
       "products": 4,
-      "opened": 1,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
@@ -398,7 +398,7 @@
     "lt-lt": {
       "country": "Lithuania",
       "products": 12,
-      "opened": 1,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
@@ -412,14 +412,14 @@
     "mk-mk": {
       "country": "North Macedonia",
       "products": 7,
-      "opened": 2,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
     "mu-fr": {
       "country": "Mauritius",
       "products": 4,
-      "opened": 2,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
@@ -440,7 +440,7 @@
     "pe-es": {
       "country": "Peru",
       "products": 5,
-      "opened": 1,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
@@ -454,7 +454,7 @@
     "qa-en": {
       "country": "Qatar",
       "products": 6,
-      "opened": 5,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
@@ -482,7 +482,7 @@
     "tz-en": {
       "country": "Tanzania",
       "products": 1,
-      "opened": 1,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
@@ -600,17 +600,8 @@
       "Mauritius: Red Bull",
       "Tanzania: The Original Red Bull: Red Bull"
     ],
-    "new_flavors": [
-      "Pomelo"
-    ]
+    "new_flavors": []
   },
-  "opened_pages": 81,
-  "new": [
-    "https://www.redbull.com/se-sv/energydrink/products/red-bull-lilac-edition",
-    "https://www.redbull.com/eg-en/energydrink/products/red-bull-winter-edition",
-    "https://www.redbull.com/ke-en/energydrink/products/red-bull-peach-edition",
-    "https://www.redbull.com/mk-mk/energydrink/products/red-bull-winter-edition",
-    "https://www.redbull.com/mk-mk/energydrink/products/red-bull-cherry-edition-sugarfree",
-    "https://www.redbull.com/mu-fr/energydrink/products/red-bull-peach-edition"
-  ]
+  "opened_pages": 9,
+  "new": []
 }
