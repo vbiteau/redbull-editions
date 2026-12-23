@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "base": "https://www.redbull.com",
   "baseline": false,
   "locales": {
@@ -321,7 +321,7 @@
     "ee-et": {
       "country": "Estonia",
       "products": 12,
-      "opened": 0,
+      "opened": 4,
       "via_browser": 0,
       "errors": []
     },
@@ -602,6 +602,6 @@
     ],
     "new_flavors": []
   },
-  "opened_pages": 9,
+  "opened_pages": 13,
   "new": []
 }
