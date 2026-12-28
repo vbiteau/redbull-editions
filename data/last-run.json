@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "base": "https://www.redbull.com",
   "baseline": false,
   "locales": {
@@ -47,8 +47,8 @@
     },
     "co-es": {
       "country": "Colombia",
-      "products": 5,
-      "opened": 0,
+      "products": 6,
+      "opened": 1,
       "via_browser": 0,
       "errors": []
     },
@@ -69,14 +69,14 @@
     "de-de": {
       "country": "Germany",
       "products": 35,
-      "opened": 1,
+      "opened": 6,
       "via_browser": 1,
       "errors": []
     },
     "at-de": {
       "country": "Austria",
       "products": 29,
-      "opened": 0,
+      "opened": 3,
       "via_browser": 0,
       "errors": []
     },
@@ -90,8 +90,8 @@
     "fr-fr": {
       "country": "France",
       "products": 24,
-      "opened": 0,
-      "via_browser": 0,
+      "opened": 2,
+      "via_browser": 1,
       "errors": []
     },
     "be-nl": {
@@ -125,7 +125,7 @@
     "pt-pt": {
       "country": "Portugal",
       "products": 9,
-      "opened": 0,
+      "opened": 1,
       "via_browser": 0,
       "errors": []
     },
@@ -160,7 +160,7 @@
     "ro-ro": {
       "country": "Romania",
       "products": 12,
-      "opened": 0,
+      "opened": 3,
       "via_browser": 0,
       "errors": []
     },
@@ -181,7 +181,7 @@
     "se-sv": {
       "country": "Sweden",
       "products": 15,
-      "opened": 0,
+      "opened": 1,
       "via_browser": 0,
       "errors": []
     },
@@ -202,7 +202,7 @@
     "fi-fi": {
       "country": "Finland",
       "products": 15,
-      "opened": 0,
+      "opened": 2,
       "via_browser": 0,
       "errors": []
     },
@@ -222,15 +222,15 @@
     },
     "in-en": {
       "country": "India",
-      "products": 5,
-      "opened": 0,
+      "products": 6,
+      "opened": 1,
       "via_browser": 0,
       "errors": []
     },
     "jp-ja": {
       "country": "Japan",
       "products": 8,
-      "opened": 0,
+      "opened": 1,
       "via_browser": 0,
       "errors": []
     },
@@ -398,7 +398,7 @@
     "lt-lt": {
       "country": "Lithuania",
       "products": 12,
-      "opened": 0,
+      "opened": 1,
       "via_browser": 0,
       "errors": []
     },
@@ -419,7 +419,7 @@
     "mu-fr": {
       "country": "Mauritius",
       "products": 4,
-      "opened": 0,
+      "opened": 1,
       "via_browser": 0,
       "errors": []
     },
@@ -482,7 +482,7 @@
     "tz-en": {
       "country": "Tanzania",
       "products": 1,
-      "opened": 0,
+      "opened": 1,
       "via_browser": 0,
       "errors": []
     },
@@ -602,6 +602,9 @@
     ],
     "new_flavors": []
   },
-  "opened_pages": 9,
-  "new": []
+  "opened_pages": 32,
+  "new": [
+    "https://www.redbull.com/co-es/energydrink/products/red-bull-ice-edition-sugarfree",
+    "https://www.redbull.com/in-en/energydrink/products/red-bull-zero"
+  ]
 }
