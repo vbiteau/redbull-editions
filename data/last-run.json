@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "base": "https://www.redbull.com",
   "baseline": false,
   "locales": {
@@ -271,8 +271,8 @@
     },
     "au-en": {
       "country": "Australia",
-      "products": 13,
-      "opened": 0,
+      "products": 14,
+      "opened": 2,
       "via_browser": 0,
       "errors": []
     },
@@ -489,7 +489,7 @@
     "ua-uk": {
       "country": "Ukraine",
       "products": 5,
-      "opened": 4,
+      "opened": 0,
       "via_browser": 0,
       "errors": []
     },
@@ -602,6 +602,8 @@
     ],
     "new_flavors": []
   },
-  "opened_pages": 13,
-  "new": []
+  "opened_pages": 11,
+  "new": [
+    "https://www.redbull.com/au-en/energydrink/products/red-bull-pistachio-edition"
+  ]
 }
